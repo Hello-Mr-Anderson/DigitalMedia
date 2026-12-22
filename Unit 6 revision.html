@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6 revision</title>
+<meta name="claude:search" content="A revision website for OCR Level 3 Digital Media Unit 6, Social media and globalisation, built around the topics that come up most often in the exam. Learners read short topic notes, then test themselves with flashcards, quizzes, a match-up game, a credited-or-not sorting task, timed brain dumps and self-marked exam questions. A dark globe of connected nodes heads the page, with bars showing how often each topic has been examined, and a progress view suggests what to revise next.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15121d);--ink:light-dark(#211c2e,#f2eff7);--soft:light-dark(#f4f1f8,#221d2e);--line:light-dark(#ddd7e6,#3a3348);--mute:light-dark(#5f5873,#b9b2c8);--deep:#211c2e;--pk:#e50e6f;--tl:#00afb4;--yl:#fdb215;--pkt:light-dark(#c20a5c,#ff6aa8);--tlt:light-dark(#007a80,#4fd6da);--ylt:light-dark(#8a5d00,#fdc451);--ok:light-dark(#007a80,#4fd6da);--no:light-dark(#c20a5c,#ff6aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:700}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;line-height:1.25}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--bg);padding:8px 18px;font-weight:500}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.pri{background:var(--pk);border-color:var(--pk);color:#fff}.sec{background:var(--tl);border-color:var(--tl);color:#06282a}
+select{min-height:44px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:6px 12px}
+.muted{color:var(--mute)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--deep);color:#fff}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#top h1{font-size:clamp(36px,5.4vw,52px);color:#fff}
+#top p{color:#d9d4e4;max-width:34em}
+.lead{font-size:18px}
+.exam{display:inline-flex;gap:12px;align-items:baseline;background:#2d2640;border-radius:14px;padding:10px 16px;margin:4px 0 18px}
+.exam b{font-size:30px;color:var(--yl)}
+.freq{display:grid;gap:7px;margin-top:8px}
+.fr{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;color:#f2eff7}
+.fr i{display:block;height:14px;border-radius:7px;background:#3a3348}.fr i s{display:block;height:100%;border-radius:7px}
+.fr span:last-child{color:#d9d4e4;text-align:right;white-space:nowrap}
+#globe{width:100%;height:auto;display:block}
+@media(max-width:760px){#top .wrap{grid-template-columns:1fr}#globe{max-width:340px;margin:auto}}
+</style>
+<header id="top" class="band">
+ <div class="wrap">
+  <div>
+   <h1>Unit 6 revision</h1>
+   <p class="lead">Social media and globalisation. Learn the topics that come up most, then prove you know them without notes.</p>
+   <div class="exam"><b id="days">–</b><span>days until the exam: Thursday 14 January 2027, morning</span></div>
+   <h3 style="color:#fff">How often each topic is examined</h3>
+   <div class="freq" id="freq"></div>
+   <p class="small" style="margin-top:10px">Section A of ten OCR papers, January 2021 to June 2026. January 2026 is not included.</p>
+  </div>
+  <svg id="globe" viewBox="0 0 400 400" role="img" aria-label="A globe wrapped in a network of connected people">
+   <defs><radialGradient id="gg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#18c7cc"/><stop offset="1" stop-color="#05585d"/></radialGradient>
+   <clipPath id="gc"><circle cx="200" cy="205" r="138"/></clipPath></defs>
+   <ellipse cx="206" cy="372" rx="118" ry="13" fill="#000" opacity=".35"/>
+   <circle cx="200" cy="205" r="138" fill="url(#gg)"/>
+   <g clip-path="url(#gc)" fill="#0b8f94" opacity=".9">
+    <path d="M95 130c30-28 70-30 92-12 14 12 4 30-14 34-22 5-20 26-42 30-24 4-48-28-36-52z"/>
+    <path d="M210 98c34-10 74 2 92 26 10 14-8 22-24 18-20-6-30 10-50 4-22-6-40-40-18-48z"/>
+    <path d="M168 210c26-8 54 8 58 34 4 30-18 66-40 70-18 3-20-22-26-44-6-22-14-54 8-60z"/>
+    <path d="M262 190c24-6 50 10 52 30 2 18-20 22-30 38-8 12-26 4-30-12-6-24-12-52 8-56z"/>
+   </g>
+   <g clip-path="url(#gc)" fill="none" stroke="#7fe6e9" stroke-width="1.2" opacity=".45">
+    <ellipse cx="200" cy="205" rx="138" ry="46"/><ellipse cx="200" cy="205" rx="138" ry="96"/><ellipse cx="200" cy="205" rx="56" ry="138"/><ellipse cx="200" cy="205" rx="104" ry="138"/><line x1="62" y1="205" x2="338" y2="205"/><line x1="200" y1="67" x2="200" y2="343"/>
+   </g>
+   <path d="M62 205a138 138 0 0 0 214 115" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="40" clip-path="url(#gc)"/>
+   <g fill="none" stroke-width="2.4" stroke-linecap="round">
+    <path d="M70 92Q200 10 330 96" stroke="#fdb215"/><path d="M48 250Q120 360 250 368" stroke="#e50e6f"/>
+    <path d="M330 96Q392 200 336 300" stroke="#e50e6f"/><path d="M70 92Q20 170 48 250" stroke="#fdb215"/>
+    <path d="M140 150L250 130L232 250L140 150" stroke="#fff" stroke-opacity=".7" stroke-dasharray="4 6"/>
+   </g>
+   <g id="nodes"></g>
+  </svg>
+ </div>
+</header>
+
+<style>
+nav#tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav#tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav#tabs a{flex:none;text-decoration:none;color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav#tabs a[aria-current=page]{background:var(--deep);color:#fff}
+:root[data-theme=dark] nav#tabs a[aria-current=page],:root:not([data-theme=light]) nav#tabs a[aria-current=page]{box-shadow:inset 0 0 0 2px var(--tl)}
+.view{display:none}.view.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.lo1{--c:var(--tl);--ct:var(--tlt)}.lo2{--c:var(--pk);--ct:var(--pkt)}.lo3{--c:var(--yl);--ct:var(--ylt)}
+.tag{display:inline-block;font-size:13px;font-weight:500;border-radius:999px;padding:2px 10px;background:var(--c);color:#fff}.lo3 .tag,.tag.lo3{color:#211c2e}
+.card{background:var(--soft);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+</style>
+<nav id="tabs" aria-label="Revision activities"><div class="wrap">
+ <a href="#learn">Learn</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#match">Match up</a><a href="#sort">Credited or not?</a><a href="#dump">Brain dump</a><a href="#exam">Exam practice</a><a href="#progress">My progress</a>
+</div></nav>
+
+<style>
+.tg{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:24px}
+#tlist{display:grid;gap:6px;align-content:start}
+#tlist button{border-radius:12px;text-align:left;display:grid;grid-template-columns:12px 1fr;gap:10px;align-items:center;border-color:transparent;background:var(--soft)}
+#tlist button i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+#tlist button[aria-pressed=true]{border-color:var(--c)}
+.notes{display:grid;gap:10px;margin:14px 0;padding:0;list-style:none}
+.notes li{background:var(--bg);border-radius:12px;padding:12px 14px}
+.notes b{color:var(--ct)}
+.covered .notes li span{filter:blur(6px);user-select:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{border-radius:12px;padding:12px 14px;background:var(--bg)}.box h3{font-size:16px;margin-bottom:4px}
+.trap{border:2px solid var(--no)}
+@media(max-width:760px){.tg,.two{grid-template-columns:1fr}#tlist{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+<main>
+<section id="v-learn" class="view band"><div class="wrap">
+ <h2>Learn it, cover it, say it back</h2>
+ <p class="muted">Pick a topic. Read the notes, press <b>Cover notes</b>, and say or write each point from memory before you check.</p>
+ <div class="tg"><div id="tlist" role="group" aria-label="Topics"></div><article id="tnote" class="card"></article></div>
+</div></section>
+
+<style>
+.fc{perspective:1200px;max-width:640px;margin:0 auto}
+.fci{position:relative;min-height:260px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;padding:28px;display:grid;place-items:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:clamp(20px,2.6vw,26px);font-weight:500}
+.front{background:var(--deep);color:#fff}.back{background:var(--soft);transform:rotateY(180deg);font-size:19px;font-weight:400;border:2px solid var(--c)}
+.face small{display:block;font-size:13px;opacity:.8;margin-top:8px}
+.rate{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.boxes{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.boxes span{font-size:14px;background:var(--soft);border-radius:999px;padding:4px 12px}
+</style>
+<section id="v-cards" class="view band"><div class="wrap">
+ <h2>Flashcards</h2>
+ <div class="bar"><label for="cf">Topic</label><select id="cf"></select><span class="muted small">Cards you miss come back sooner. Cards you know move up a box.</span></div>
+ <div id="fc" class="fc"><div class="fci" id="fci" tabindex="0" role="button" aria-label="Flip card"><div class="face front" id="ff"></div><div class="face back" id="fb"></div></div></div>
+ <div class="rate"><button id="flip" class="sec">Show answer</button><button id="again" hidden>Didn't know</button><button id="hard" hidden>Nearly</button><button id="good" class="pri" hidden>Knew it</button></div>
+ <div class="boxes" id="boxes"></div>
+</div></section>
+
+<style>
+.opts{display:grid;gap:10px;margin:16px 0}
+.opts button{border-radius:14px;text-align:left;min-height:52px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--tl) 18%,var(--bg))}
+.opts button.wrong{border-color:var(--no);background:color-mix(in srgb,var(--pk) 14%,var(--bg))}
+.fb{border-radius:12px;padding:12px 14px;background:var(--bg)}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 14px}.prog s{display:block;height:100%;background:var(--pk)}
+.big{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;color:var(--pkt)}
+</style>
+<section id="v-quiz" class="view band"><div class="wrap">
+ <h2>Quick quiz</h2>
+ <div class="bar"><label for="qf">Topic</label><select id="qf"></select><button id="qnew" class="pri">New round of 8</button></div>
+ <div class="card" id="qbox"></div>
+</div></section>
+
+<style>
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mg div{display:grid;gap:10px;align-content:start}
+.mg button{border-radius:14px;text-align:left;min-height:56px;font-weight:400}
+.mg button.sel{border-color:var(--pk);box-shadow:0 0 0 2px var(--pk)}
+.mg button.done{opacity:.35;border-style:dashed;pointer-events:none}
+.mg button.miss{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.stat{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:14px}.stat b{font-size:28px;display:block;line-height:1}
+</style>
+<section id="v-match" class="view band"><div class="wrap">
+ <h2>Match up</h2>
+ <div class="bar"><label for="mf">Topic</label><select id="mf"></select><button id="mnew" class="pri">New set</button><span class="muted small">Pick a term, then its meaning.</span></div>
+ <div class="stat"><span><b id="mt">0s</b>time</span><span><b id="mm">0</b>mistakes</span><span><b id="mb">–</b>best time</span></div>
+ <div class="mg"><div id="ml"></div><div id="mr"></div></div>
+ <p id="mdone" class="fb" hidden></p>
+</div></section>
+
+<style>
+.sq{font-size:clamp(19px,2.4vw,24px);font-weight:500;background:var(--bg);border-radius:14px;padding:18px;margin:12px 0}
+.sq small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-bottom:6px}
+</style>
+<section id="v-sort" class="view band"><div class="wrap">
+ <h2>Credited or not?</h2>
+ <p class="muted">Each answer below is based on what OCR's mark schemes and examiners' reports have said. Decide if an examiner would give it credit.</p>
+ <div class="card" id="sbox"></div>
+</div></section>
+
+<style>
+textarea{width:100%;min-height:220px;font-size:16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:14px;line-height:1.5}
+.timer{font-size:clamp(40px,6vw,56px);font-weight:700;line-height:1;color:var(--tlt)}
+.chk{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.chk label{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--pk)}
+</style>
+<section id="v-dump" class="view band"><div class="wrap">
+ <h2>Brain dump</h2>
+ <p class="muted">Write everything you remember about one topic in three minutes: terms, examples, theorists, exam traps. Then tick off what you got.</p>
+ <div class="bar"><label for="df">Topic</label><select id="df"></select><button id="dgo" class="pri">Start 3 minutes</button><span class="timer" id="dt">3:00</span></div>
+ <label for="dtext" class="small muted">Your brain dump</label>
+ <textarea id="dtext" placeholder="Start writing when the timer begins…"></textarea>
+ <div class="bar" style="margin-top:12px"><button id="dcheck" class="sec">Check against the list</button></div>
+ <div id="dres"></div>
+</div></section>
+
+<style>
+.ql{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ql button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.eq{font-size:clamp(18px,2.2vw,22px);font-weight:500;margin:10px 0}
+.model{background:var(--bg);border-radius:14px;padding:14px 16px;border:2px solid var(--tl)}
+</style>
+<section id="v-exam" class="view band"><div class="wrap">
+ <h2>Exam practice</h2>
+ <p class="muted">Answer in the box as you would in the exam. Then open the mark points, tick what you included, and compare with the model answer.</p>
+ <div class="ql" id="el" role="group" aria-label="Questions"></div>
+ <div class="card" id="ebox"></div>
+</div></section>
+
+<style>
+.pg{display:grid;gap:12px}
+.pr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4em;gap:12px;align-items:center}
+.pr i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}.pr i s{display:block;height:100%;background:var(--c)}
+.next{background:var(--deep);color:#fff;border-radius:18px;padding:20px;margin-bottom:22px}
+.next b{color:var(--yl)}
+@media(max-width:600px){.pr{grid-template-columns:1fr 3em}.pr i{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="v-progress" class="view band"><div class="wrap">
+ <h2>My progress</h2>
+ <div class="next" id="next"></div>
+ <p class="muted small">Confidence comes from your flashcard boxes and quiz answers. It is saved in this browser only.</p>
+ <div class="pg" id="pg"></div>
+ <div class="bar" style="margin-top:20px"><button id="reset">Reset my progress</button><span id="rmsg" class="small muted"></span></div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--deep);color:#d9d4e4;font-size:14px}footer a{color:#fff}
+</style>
+<footer class="band"><div class="wrap">
+ <p>LDE UTC revision site for OCR Cambridge Technicals Level 3 Digital Media, Unit 6. Practice content was written for revision and has not been checked by OCR. Exam frequency is based on published question papers and mark schemes, January 2021 to June 2026.</p>
+</div></footer>
+
+<script>
+{
+const LO={'3.3':3,'1.2':1,'2.3':2,'2.1':2,'2.2':2,'1.3':1,'3.1':3,'3.2':3,'2.4':2,'1.1':1};
+const T=[
+{id:'syn',sp:'3.3',name:'Synergy and reaching audiences',n:9,
+ pts:[['Synergy','channels or products working together so the combined effect is greater than each alone.'],['Cross-channel campaign','one message, look and hashtag, with content adapted for each channel, and each channel sending people to the other.'],['Blended marketing','online and traditional together, such as a poster with a QR code that opens a filter.'],['Targeted marketing','choosing the channel, content and timing for a defined audience.'],['Viral marketing','content people choose to share: challenges, filters, memes, user-generated videos.']],
+ cs:'Wednesday (Netflix, 2022): fans recreated the dance scene on TikTok, often to Lady Gaga\'s "Bloody Mary", while the official Twitter account posted in the character\'s voice. Barbie (2023): a selfie generator put fans into the poster design.',
+ trap:'The 8 mark question almost always compares two channels. In June 2026, examples not specific to a real campaign were capped at 2 marks, and in June 2024 answers with no direct comparison were capped at 4.',
+ chk:['Defined synergy','Explained blended marketing','Mentioned targeting an audience','Explained viral content','Named a real campaign with two channels','Used a comparing word (whereas, both)']},
+{id:'pro',sp:'1.2',name:'Products, functions and users',n:6,
+ pts:[['Individuals','socialise, share, follow interests, be entertained, show identity.'],['Media industries','promote, gather feedback, recruit, distribute content, earn money.'],['Interactive functions','comment, like, share, poll, tag, hashtag, live chat, duet.'],['Multimedia functions','video, audio, images, Stories, Reels, AR filters, live streaming.'],['Channel fit','LinkedIn for professionals, TikTok for short video, YouTube for longer video, X for news and live reaction, Facebook for groups and older audiences.']],
+ cs:'Netflix uses Instagram to post clips and cast interviews before a new series, whereas an individual posts holiday photos for friends.',
+ trap:'Name social media products such as Instagram or TikTok. In June 2026, email and websites were not accepted as social media products.',
+ chk:['Two ways individuals use social media','Two ways media industries use it','Three interactive functions','Two multimedia functions','Matched a channel to an audience']},
+{id:'reg',sp:'2.3',name:'Regulation and regulators',n:6,
+ pts:[['Ofcom','regulates broadcasting and, under the Online Safety Act 2023, online platforms. Fines can reach £18 million or 10% of worldwide revenue, whichever is greater.'],['ASA','makes sure adverts follow the CAP Code: legal, decent, honest and truthful. Paid posts must be labelled, such as #ad. It acts after adverts appear.'],['IPSO','regulates member newspapers and magazines, including their websites, through the Editors\' Code.'],['ICO','enforces data protection law: UK GDPR and the Data Protection Act 2018.'],['Self-regulation','platforms set and enforce community guidelines: moderation, removing posts, suspending accounts.'],['Staff policies','protect a company\'s reputation, stop leaks and reduce legal risk.']],
+ cs:'Draft UK rules laid in December 2026 would stop under-16s holding accounts on many platforms from 26 May 2027, enforced by Ofcom, if Parliament approves them.',
+ trap:'A law is not a regulatory body. For a question about adverts, OCR credited only the ASA or Ofcom in June 2026.',
+ chk:['Named Ofcom and what it does','Named the ASA and the CAP Code','Named IPSO or ICO correctly','Explained self-regulation','Gave a reason for staff policies']},
+{id:'ben',sp:'2.1',name:'Benefits of social media and globalisation',n:6,
+ pts:[['Connectivity','people and ideas linked across geographical boundaries.'],['Sharing innovation','tutorials, open communities and beta tests spread new techniques fast.'],['Collaboration','audiences and teams create together. Wikinomics (Tapscott and Williams) describes mass collaboration.'],['Participatory culture','Henry Jenkins: audiences join in and create, not only watch.'],['Benefits for creators','free promotion, direct contact with fans, analytics and new income.']],
+ cs:'Life in a Day (2011) was edited from more than 80,000 videos sent to YouTube from 192 countries.',
+ trap:'Collaboration means making something together. Posting a trailer is promotion, not collaboration.',
+ chk:['Connectivity across borders','Sharing technology or innovation','Collaboration with an example','Jenkins or Wikinomics explained','A benefit for creators']},
+{id:'neg',sp:'2.2',name:'Negative impacts',n:6,
+ pts:[['Cyberbullying','repeated online behaviour that targets and hurts a person.'],['Trolling','posting to provoke an angry reaction.'],['Effects on industry','moderation costs, damaged reputation, lost advertisers.'],['Viral negative publicity','criticism, parody or memes that spread fast and harm a brand.'],['Disadvantages of globalisation','competition from global companies, different laws and censorship, piracy, cultural imperialism.'],['Moral panic','Stanley Cohen: exaggerated fear of a group or trend (folk devils).']],
+ cs:'Sonic the Hedgehog (2019): the first trailer was mocked online, so the character was redesigned and the release moved to 14 February 2020.',
+ trap:'When the question is about globalisation, give company or cultural issues. In June 2026, user problems such as cyberbullying were not credited.',
+ chk:['Cyberbullying and trolling told apart','An effect on a user and on a company','A viral negative publicity case','A disadvantage of globalisation','Cultural imperialism or moral panic']},
+{id:'rea',sp:'1.3',name:'Purpose and global reach',n:5,
+ pts:[['Personal purposes','friendship, entertainment, identity, information.'],['Professional purposes','networking, promotion, recruitment, income.'],['Global reach','how far a product travels to audiences in other countries without a distributor in each one.'],['Globalisation','countries, businesses, people and cultures becoming more connected.'],['Global village','Marshall McLuhan, 1960s: electronic media makes the world feel like one community.'],['Electronic agora','Howard Rheingold: online spaces as a public meeting place for discussion.']],
+ cs:'K-pop videos on YouTube reach fans worldwide with subtitles, without a distributor in each country.',
+ trap:'Never write that everyone in the world uses social media, or that nobody could contact people abroad before it.',
+ chk:['Personal and professional purposes','Defined global reach','Defined globalisation','Explained the global village','Gave a global example']},
+{id:'fun',sp:'3.1',name:'Funding, ideas and people',n:5,
+ pts:[['Crowdfunding','many people each give a small amount: reward (Kickstarter), donation (GoFundMe), membership (Patreon).'],['Other funding','sponsorship or brand deals, advertising income, investors, merchandise.'],['Generating ideas','polls, comments, trends, fan communities, testing a concept.'],['Finding personnel','LinkedIn job posts, casting calls on X or TikTok, portfolios on Instagram.']],
+ cs:'Veronica Mars (2013): a Kickstarter with a $2 million goal raised $5,702,153 from 91,585 backers.',
+ trap:'Kickstarter and GoFundMe are both crowdfunding, so they count as one way, not two.',
+ chk:['Crowdfunding explained','A second, different funding method','The Veronica Mars facts','A way to generate ideas','A way to find personnel']},
+{id:'too',sp:'3.2',name:'Online tools and measurement',n:5,
+ pts:[['Planning tools','Trello, Asana or Monday.com for tasks and deadlines; Teams, Zoom or Slack for meetings; Google Drive for shared files; Frame.io for comments on edits.'],['Why for global teams','work across time zones, one live version, everyone sees who does what and by when.'],['Aggregation','bringing several channels into one dashboard, such as Hootsuite.'],['Metrics','reach is people, impressions are times shown, engagement is likes, comments and shares, conversions are clicks or sales.'],['SEO','using keywords so content is found in searches.']],
+ cs:'A team in London and Mumbai can follow a shared Trello board, so progress is visible even when the other office is closed.',
+ trap:'Generic tools such as email were not credited in June 2025. Skype closed in May 2025.',
+ chk:['Two named planning tools','A reason linked to time zones or distance','Aggregation explained','Reach and engagement told apart','SEO explained']},
+{id:'bia',sp:'2.4',name:'Bias, ideology and censorship',n:4,
+ pts:[['Bias','favouring one side.'],['Ideology','a set of beliefs and values about how society should be.'],['Echo chamber','mostly seeing views that match your own, often because of algorithms.'],['Cultural censorship','blocking content that clashes with a society\'s politics, religion or norms.'],['China','YouTube, Instagram, Facebook and X are blocked; people use Weibo, Douyin and WeChat.'],['Nepal, 2025','26 unregistered platforms were blocked, then the ban was lifted days later after protests.']],
+ cs:'A producer who wants a Chinese audience may make a separate campaign for Weibo, removing content that breaks local rules.',
+ trap:'In June 2025, general points about bias with no specific post, trailer or account earned nothing.',
+ chk:['Defined bias and ideology','Explained an echo chamber','Named a country that censors','Effect of censorship on producers','A specific example of bias']},
+{id:'con',sp:'1.1',name:'Making, sharing and watching',n:4,
+ pts:[['Consumption','on demand, streaming, second screening, short clips, personalised feeds.'],['Production','user-generated content (UGC), prosumers, editing tools inside apps.'],['Distribution','upload direct to an audience, with no gatekeeper such as a record label.'],['The Long Tail','Chris Anderson: online, many niche products can each find a small audience.'],['Technologies that promote','algorithms, hashtags, live streaming, filters, analytics.']],
+ cs:'A musician can upload a song to TikTok, and the algorithm recommends it to listeners in other countries.',
+ trap:'In June 2026, phones and influencers were not accepted as technologies. Name features such as algorithms or live streaming.',
+ chk:['Two changes in consumption','UGC or prosumer','Distribution without a gatekeeper','The Long Tail','Two promoting technologies']}];
+const TID={};T.forEach(t=>{TID[t.id]=t;t.lo=LO[t.sp]});
+const C=[
+['syn','Synergy','Channels or products working together so the combined effect is greater than each alone'],['syn','Blended marketing','Online and traditional methods combined, such as a poster with a QR code'],['syn','Viral marketing','Content designed so that people choose to share it'],['syn','Targeted marketing','Choosing the channel, content and timing for a defined audience'],['syn','Cross-channel campaign','One message, look and hashtag, adapted for each channel, with links between them'],
+['pro','Interactive function','A feature that lets users respond, such as comments, polls or live chat'],['pro','Multimedia function','Video, audio, images, animation, AR filters or live streaming'],['pro','Second screening','Using social media while watching TV'],['pro','Prosumer','A consumer who also produces content'],
+['reg','Ofcom','Regulates broadcasting and, under the Online Safety Act 2023, online platforms'],['reg','ASA','Makes sure adverts, including paid influencer posts, follow the CAP Code'],['reg','IPSO','Regulates member newspapers and magazines, including their websites'],['reg','ICO','Enforces data protection law: UK GDPR and the Data Protection Act 2018'],['reg','Self-regulation','Platforms setting and enforcing their own rules'],['reg','CAP Code','Rules saying adverts must be legal, decent, honest and truthful'],
+['ben','Wikinomics','Tapscott and Williams: mass collaboration online'],['ben','Participatory culture','Henry Jenkins: audiences join in and create, not only watch'],['ben','Crowdsourcing','Getting ideas, content or work from a large online group'],['ben','Connectivity','Linking people and ideas across geographical boundaries'],
+['neg','Cyberbullying','Repeated online behaviour that targets and hurts a person'],['neg','Trolling','Posting to provoke an angry reaction'],['neg','Viral negative publicity','Criticism, parody or memes that spread fast and harm a brand'],['neg','Cultural imperialism','One powerful culture dominating others and squeezing out local culture'],['neg','Moral panic','Stanley Cohen: exaggerated fear of a group or trend'],
+['rea','Globalisation','Countries, businesses, people and cultures becoming more connected'],['rea','Global village','Marshall McLuhan: electronic media makes the world feel like one community'],['rea','Global reach','How far a product travels to audiences in other countries'],['rea','Electronic agora','Howard Rheingold: online spaces as a public meeting place for discussion'],['rea','Professional purpose','Using social media for networking, promotion, recruitment or income'],
+['fun','Crowdfunding','Many people each giving a small amount to fund a project'],['fun','Reward crowdfunding','Backers receive something in return, such as early access'],['fun','Sponsorship','A brand paying to be linked with a creator or product'],['fun','Veronica Mars','2013 Kickstarter: $2 million goal, about $5.7 million raised'],
+['too','Trello','A shared online board of tasks, owners and deadlines'],['too','Aggregation','Bringing several channels into one dashboard, such as Hootsuite'],['too','Engagement','Likes, comments and shares on a post'],['too','Reach','The number of people who saw a post'],['too','SEO','Using keywords so content is found in searches'],
+['bia','Bias','Favouring one side'],['bia','Ideology','A set of beliefs and values about how society should be'],['bia','Echo chamber','Mostly seeing views that match your own'],['bia','Cultural censorship','Blocking content that clashes with a society\'s politics, religion or norms'],
+['con','The Long Tail','Chris Anderson: many niche products can each find a small audience online'],['con','Gatekeeper','Someone who controls what is published, such as a record label'],['con','On demand','Watching or listening when you choose, not at a set time'],['con','Algorithm','The system that decides what each user is shown'],['con','UGC','User-generated content: made by audiences, not companies']
+].map((c,i)=>({k:'c'+i,t:c[0],term:c[1],def:c[2]}));
+const Q=[
+['syn','A poster at a bus stop has a QR code that opens a TikTok filter. This is an example of…',['Blended marketing','Self-regulation','Crowdsourcing','Aggregation'],0,'It mixes traditional (poster) and online (TikTok) methods.'],
+['syn','Which plan shows synergy between two channels?',['The same post copied to Facebook and Instagram','An Instagram clue that sends fans to a YouTube trailer with the same hashtag','A different game promoted on each channel','A radio advert and a poster'],1,'Different content, one campaign, each channel sending people to the other.'],
+['syn','In June 2026, what was the most an 8 mark answer could get if its examples were not specific to a real campaign?',['2 marks','4 marks','6 marks','No limit'],0,'Generic examples were capped at 2 out of 8.'],
+['syn','Why does a compare answer need words such as "whereas" and "both"?',['They are required by the spec','Answers with no direct comparison were capped at 4 in June 2024','They make the answer longer','Examiners count them'],1,'Two separate descriptions are not a comparison.'],
+['pro','Which of these is an interactive function?',['Instagram','A poll','An algorithm','LinkedIn'],1,'A poll lets users respond. Instagram and LinkedIn are products.'],
+['pro','Which was not accepted as a social media product in June 2026?',['TikTok','Facebook','Email','X'],2,'Email and websites are not social media products.'],
+['pro','Which channel best suits recruiting a video editor?',['LinkedIn','Snapchat','Pinterest','Spotify'],0,'LinkedIn is built for professional networking and jobs.'],
+['reg','Which body makes sure influencers label paid posts?',['IPSO','ASA','ICO','BBFC'],1,'The ASA enforces the CAP Code on adverts.'],
+['reg','Which Act gives Ofcom powers over online platforms?',['Online Safety Act 2023','Data Protection Act 2018','Communications Act 1985','Copyright Act 1988'],0,'The Online Safety Act 2023.'],
+['reg','"The Data Protection Act" is given as a regulatory body. Is it credited?',['Yes','No, it is a law; the ICO is the body','Yes, if explained','Only for 1 mark'],1,'A law is not a regulatory body.'],
+['reg','When does the ASA act on adverts?',['Before every advert is posted','After adverts appear, through complaints and monitoring','Only on TV adverts','Never on social media'],1,'Saying the ASA checks every advert first was not credited in June 2026.'],
+['ben','Life in a Day (2011) is an example of…',['Collaboration through user-generated content','Viral negative publicity','Cultural censorship','Aggregation'],0,'More than 80,000 public videos were edited into one film.'],
+['ben','Who described participatory culture?',['Marshall McLuhan','Henry Jenkins','Chris Anderson','Stanley Cohen'],1,'Henry Jenkins.'],
+['ben','Which is collaboration, not promotion?',['Posting a trailer','Fans voting on a LEGO Ideas design that becomes a real set','A paid Instagram advert','A billboard'],1,'The audience helps decide and make the product.'],
+['neg','A user posts insults only to get a reaction. This is…',['Trolling','A moral panic','Second screening','Cultural imperialism'],0,'Trolling aims to provoke.'],
+['neg','What happened after the 2019 Sonic the Hedgehog trailer backlash?',['The film was cancelled','The character was redesigned and the release moved to February 2020','Nothing changed','It went straight to streaming'],1,'The release moved to 14 February 2020.'],
+['neg','Which is a disadvantage of globalisation for a media company?',['Cyberbullying of a user','Competition from much larger global companies','Screen time','Second screening'],1,'User problems were not credited as globalisation issues in June 2026.'],
+['rea','Who came up with the "global village"?',['Henry Jenkins','Marshall McLuhan','Howard Rheingold','Don Tapscott'],1,'Marshall McLuhan, in the 1960s.'],
+['rea','Which statement would an examiner not credit?',['Fans abroad can watch with subtitles','Everyone in the world uses social media','Hashtags can trend across borders','Posts can be shared into new countries'],1,'It is a sweeping, untrue claim.'],
+['fun','"Kickstarter and GoFundMe" are given as two ways to raise funds. How many ways are credited?',['Two','One: both are crowdfunding','None','Three'],1,'They are the same method.'],
+['fun','How much did the Veronica Mars Kickstarter raise?',['About $570,000','About $2 million','About $5.7 million','About $57 million'],2,'$5,702,153 against a $2 million goal.'],
+['too','Which is a credited online planning tool?',['Email','Trello','Instagram','Skype'],1,'Email was too generic in June 2025, and Skype has closed.'],
+['too','Reach is…',['The number of people who saw a post','The number of likes','The number of sales','The number of times a post was shown'],0,'Impressions count the times shown.'],
+['too','Hootsuite bringing several channels into one dashboard is…',['Aggregation','SEO','Crowdfunding','Synergy'],0,'Aggregation tools were credited in June 2023.'],
+['bia','Mostly seeing views that match your own is…',['An echo chamber','Ideology','Synergy','The Long Tail'],0,'Algorithms can make it worse.'],
+['bia','Which country blocks YouTube and Instagram, so people use Weibo and Douyin?',['Japan','China','Nepal','Brazil'],1,'China. Nepal\'s 2025 ban was lifted after days.'],
+['con','Which was not accepted as a technology to promote products in June 2026?',['Algorithms','Hashtags','Influencers','Live streaming'],2,'Influencers are people. Phones were also not accepted.'],
+['con','The Long Tail was described by…',['Chris Anderson','Stanley Cohen','David Gauntlett','Henry Jenkins'],0,'Chris Anderson.'],
+['con','A record label deciding which artists are released is acting as a…',['Prosumer','Gatekeeper','Troll','Aggregator'],1,'Social media lets creators go around gatekeepers.']
+].map((q,i)=>({k:'q'+i,t:q[0],q:q[1],o:q[2],a:q[3],why:q[4]}));
+const S=[
+['reg','Name a regulatory body','"Ofcom"',1,'A correct UK regulatory body.'],
+['reg','Name a regulatory body','"The Data Protection Act"',0,'This is a law. The ICO is the body.'],
+['fun','Identify two ways to fund a product','"Kickstarter and GoFundMe"',0,'Both are crowdfunding, so only one way.'],
+['fun','Identify two ways to fund a product','"Crowdfunding, and sponsorship from a brand"',1,'Two different methods.'],
+['too','Identify an online planning tool','"Email"',0,'Too generic: not credited in June 2025.'],
+['too','Identify an online planning tool','"Trello"',1,'A real collaborative planning tool.'],
+['rea','Explain global reach','"Everyone in the world uses social media, so everyone sees it."',0,'Sweeping and untrue.'],
+['neg','Identify an issue that social media products face with globalisation','"Cyberbullying"',0,'A user issue: not credited in June 2026.'],
+['neg','Identify an issue that social media products face with globalisation','"Different laws and censorship in each country"',1,'A genuine globalisation issue.'],
+['con','Identify a technology used to promote media products','"Influencers"',0,'Influencers are people, not technologies.'],
+['con','Identify a technology used to promote media products','"Algorithms that recommend content"',1,'Credited as a technology.'],
+['reg','How does the ASA oversee adverts?','"It checks every advert before it is posted."',0,'It acts once adverts appear.'],
+['pro','Identify a social media product','"Netflix"',0,'A streaming service, not social media.'],
+['pro','Identify an interactive function','"Instagram"',0,'A product, not a function.'],
+['pro','Identify an interactive function','"Polls in Stories"',1,'A function that lets users respond.'],
+['ben','How can producers collaborate with audiences?','"Post a trailer on YouTube."',0,'Promotion, not collaboration.'],
+['syn','Use a specific campaign example','"Netflix used a TikTok dance trend for Wednesday in 2022."',1,'Specific product, channel and date.'],
+['syn','Use a specific campaign example','"They used hashtags to promote the game."',0,'Could fit any game: capped at 2 in June 2026.']
+].map((s,i)=>({k:'s'+i,t:s[0],q:s[1],a:s[2],ok:s[3],why:s[4]}));
+const E=[
+{t:'syn',m:8,q:'Compare how two social media channels have been used to promote one film or television programme. Use examples to support your answer.',
+ p:['Named one real film or programme','Specific content on channel 1','Specific content on channel 2','A comparing word in each paragraph','A reason each content type suits its channel','A similarity or link between the channels (synergy)','A final judgement'],
+ a:'Netflix promoted Wednesday in 2022 using TikTok and Twitter, now X. On TikTok the promotion was mostly made by fans, who recreated the dance scene to Lady Gaga\'s "Bloody Mary". In contrast, on Twitter the official account shared the clip and spoke to fans as if it were Wednesday herself. TikTok is built around short video and copying trends, so viewers could join in, whereas Twitter is mainly text, which suited quick, funny replies in the character\'s voice. Both channels kept the same dark humour, so they felt like one campaign, and the Twitter account commented on the TikTok trend, which created synergy. Overall, TikTok was stronger for spreading awareness, while Twitter was better for building a relationship with existing fans.'},
+{t:'reg',m:3,q:'Identify one UK regulatory body and explain how it influences what content creators post on social media.',
+ p:['Named a real UK regulatory body','Said what rule or code it applies','Explained the effect on what creators post'],
+ a:'The Advertising Standards Authority (ASA). It makes sure adverts follow the CAP Code, so an influencer who is paid to promote a product must clearly label the post, for example with #ad. A misleading advert can be reported, and the creator may have to change or remove it.'},
+{t:'fun',m:4,q:'Identify and explain two ways in which social media can be used to fund a new media product.',
+ p:['Identified a first method','Explained how it raises money','Identified a second, different method','Explained how it raises money'],
+ a:'Crowdfunding. The producer shares a Kickstarter link on social media and fans each pledge a small amount for rewards; the Veronica Mars film raised over $5.7 million this way. Sponsorship. A brand pays to appear in the producer\'s posts because the followers match the brand\'s target audience.'},
+{t:'neg',m:4,q:'Identify and explain one example of a brand or media product that has received viral negative publicity.',
+ p:['Named a real product and what was criticised','Explained how it spread on social media','Explained the effect on the product','Explained the response or consequence'],
+ a:'In 2019 the first trailer for Sonic the Hedgehog was criticised for how the character looked. It went viral as people shared memes about his human-like teeth. This damaged the film\'s image before release, as people talked about the design rather than the story. The director replied on Twitter, the character was redesigned and the release moved to 14 February 2020.'},
+{t:'con',m:4,q:'Identify and explain two ways in which social media technologies can be used to promote a new music release.',
+ p:['Identified a first technology (not a person or device)','Explained how it promotes the release','Identified a second technology','Explained how it promotes the release'],
+ a:'Algorithms. A short clip of the song can be recommended to users who listen to similar artists, so it reaches likely fans who do not yet follow the artist. Live streaming. The artist can perform the single live on release day and answer comments, which builds excitement and encourages people to stream it.'},
+{t:'too',m:4,q:'Identify two online tools that a production team in different countries could use. Explain why each is suitable.',
+ p:['Named a first real tool','Linked a feature to distance or time zones','Named a second tool with a different job','Linked its feature to the team'],
+ a:'Trello. Tasks are shown on a shared board with deadlines and names, so a team in London and Mumbai can see progress at any time, even when the other office is closed. Microsoft Teams. The team can meet by video and edit shared files together, so the director can give feedback without paying for travel.'},
+{t:'rea',m:3,q:'Explain what Marshall McLuhan meant by the "global village". Use an example from social media.',
+ p:['Meaning: media connects the world like one community','A social media example across countries','Explained how distance matters less'],
+ a:'McLuhan meant that electronic media connects people so closely that the world feels like one small community. For example, when a game trailer is released on YouTube, fans in Japan, Brazil and the UK can watch and comment at the same time. Distance no longer stops them sharing the same experience, just as people in a village hear the same news.'},
+{t:'bia',m:3,q:'Explain one way in which cultural censorship can affect how a media product is promoted in another country.',
+ p:['Accurate point about censorship in a country','Effect on promotion (what the producer does)','Developed consequence: cost, content or reach'],
+ a:'In China, Instagram and YouTube are blocked, so a film company cannot use its normal accounts there. It would need a separate campaign on a local platform such as Weibo, which costs more and may mean removing images or topics that break local rules.'}
+].map((e,i)=>({...e,k:'e'+i}));
+
+/* storage */
+const K='u6rev1';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+st.box=st.box||{};st.qz=st.qz||{};st.best=st.best||null;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tc=t=>'lo'+TID[t].lo;
+
+/* hero */
+const today=new Date();const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+const ex=new Date(2027,0,14);const dd=Math.round((ex-t0)/864e5);$('days').textContent=dd>0?dd:0;
+const COL={1:'#00afb4',2:'#e50e6f',3:'#fdb215'};
+$('freq').innerHTML=T.map(t=>`<div class="fr"><span>${t.name}</span><i><s style="width:${t.n*10}%;background:${COL[t.lo]}"></s></i><span>${t.n} of 10</span></div>`).join('');
+$('nodes').innerHTML=[[70,92,'#fdb215'],[330,96,'#e50e6f'],[48,250,'#00afb4'],[336,300,'#fdb215'],[250,368,'#e50e6f'],[140,150,'#fff'],[250,130,'#fff'],[232,250,'#fff']].map(([x,y,c],i)=>i<5?`<circle cx="${x}" cy="${y}" r="17" fill="${c}"/><circle cx="${x}" cy="${y-4}" r="5.5" fill="#211c2e"/><path d="M${x-9} ${y+9}a9 7 0 0 1 18 0z" fill="#211c2e"/>`:`<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`).join('');
+
+/* topic selects */
+const opt='<option value="all">All topics</option>'+T.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+['cf','qf','mf'].forEach(i=>$(i).innerHTML=opt);$('df').innerHTML=T.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+
+/* learn */
+let cur=T[0].id;
+const learn=()=>{const t=TID[cur];
+ $('tlist').innerHTML=T.map(x=>`<button class="lo${x.lo}" data-t="${x.id}" aria-pressed="${x.id===cur}"><i></i><span>${x.name}</span></button>`).join('');
+ $('tnote').className='card '+tc(cur);
+ $('tnote').innerHTML=`<span class="tag">Spec ${t.sp} · in ${t.n} of 10 papers</span><h2 style="margin-top:10px">${t.name}</h2>
+ <div class="bar"><button id="cov" class="pri">Cover notes</button><button id="toC">Flashcards for this topic</button><button id="toD">Brain dump this topic</button></div>
+ <ul class="notes">${t.pts.map(p=>`<li><b>${p[0]}</b>: <span>${p[1]}</span></li>`).join('')}</ul>
+ <div class="two"><div class="box"><h3>Case study</h3><p style="margin:0">${t.cs}</p></div><div class="box trap"><h3>Exam trap</h3><p style="margin:0">${t.trap}</p></div></div>`;
+ $('cov').onclick=e=>{const c=$('tnote').classList.toggle('covered');e.target.textContent=c?'Reveal notes':'Cover notes'};
+ $('toC').onclick=()=>{$('cf').value=cur;location.hash='cards';deal()};
+ $('toD').onclick=()=>{$('df').value=cur;location.hash='dump'};
+};
+$('tlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.t;learn()}});
+learn();
+
+/* flashcards: Leitner boxes 0-3 */
+let deck=[],card=null;
+const pool=f=>C.filter(c=>f==='all'||c.t===f);
+const deal=()=>{const f=$('cf').value;const p=pool(f);
+ const w=c=>[8,4,2,1][st.box[c.k]||0];deck=[];p.forEach(c=>{for(let i=0;i<w(c);i++)deck.push(c)});
+ deck=sh(deck);next();boxes()};
+const next=()=>{let c=deck.pop();if(card&&c===card&&deck.length)c=deck.pop();if(!c){deal();return}card=c;
+ $('fc').classList.remove('flip');$('fc').className='fc '+tc(c.t);
+ $('ff').innerHTML=`<div>${c.term}<small>${TID[c.t].name}</small></div>`;$('fb').innerHTML=`<div>${c.def}</div>`;
+ $('flip').hidden=false;['again','hard','good'].forEach(i=>$(i).hidden=true)};
+const flip=()=>{$('fc').classList.toggle('flip');$('flip').hidden=true;['again','hard','good'].forEach(i=>$(i).hidden=false)};
+$('fci').onclick=flip;$('fci').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};$('flip').onclick=flip;
+const rate=d=>{const b=st.box[card.k]||0;st.box[card.k]=d<0?0:Math.min(3,b+d);save();boxes();next()};
+$('again').onclick=()=>rate(-1);$('hard').onclick=()=>rate(0);$('good').onclick=()=>rate(1);
+const boxes=()=>{const p=pool($('cf').value);const n=[0,0,0,0];p.forEach(c=>n[st.box[c.k]||0]++);
+ $('boxes').innerHTML=['New or missed','Learning','Nearly there','Secure'].map((l,i)=>`<span>${l}: <b>${n[i]}</b></span>`).join('')};
+$('cf').onchange=deal;deal();
+
+/* quiz */
+let qs=[],qi=0,qok=0;
+const qround=()=>{const f=$('qf').value;qs=sh(Q.filter(q=>f==='all'||q.t===f)).slice(0,8);qi=0;qok=0;qshow()};
+const qshow=()=>{const b=$('qbox');
+ if(qi>=qs.length){b.innerHTML=`<p class="big">${qok} / ${qs.length}</p><p>${qok===qs.length?'Full marks. Try another topic.':'Check the topics you missed in Learn, then try a new round.'}</p><button class="pri" id="qa">New round</button>`;$('qa').onclick=qround;return}
+ const q=qs[qi];const ord=sh(q.o.map((o,i)=>i));
+ b.className='card '+tc(q.t);
+ b.innerHTML=`<span class="tag">${TID[q.t].name}</span><div class="prog"><s style="width:${qi/qs.length*100}%"></s></div><p class="small muted">Question ${qi+1} of ${qs.length}</p><h3 style="font-size:21px">${q.q}</h3><div class="opts">${ord.map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div id="qfb"></div>`;
+ b.querySelector('.opts').onclick=e=>{const x=e.target.closest('button');if(!x||b.dataset.done==='1')return;b.dataset.done='1';
+  const ok=+x.dataset.i===q.a;if(ok)qok++;st.qz[q.k]=ok?1:0;save();
+  b.querySelectorAll('.opts button').forEach(y=>{if(+y.dataset.i===q.a)y.classList.add('right');else if(y===x)y.classList.add('wrong');y.setAttribute('aria-disabled','true')});
+  $('qfb').innerHTML=`<p class="fb"><b>${ok?'Correct.':'Not quite.'}</b> ${q.why}</p><button class="pri" id="qn">${qi+1<qs.length?'Next question':'See score'}</button>`;
+  $('qn').onclick=()=>{qi++;b.dataset.done='';qshow()};$('qn').focus()}};
+$('qnew').onclick=qround;$('qf').onchange=qround;qround();
+
+/* match */
+let ms=null,mx=0,mtime=0,mint=null,mleft=0;
+const mnew=()=>{clearInterval(mint);const f=$('mf').value;const p=sh(pool(f)).slice(0,6);mx=0;mtime=0;mleft=p.length;ms=null;
+ $('mm').textContent=0;$('mt').textContent='0s';$('mdone').hidden=true;$('mb').textContent=st.best?st.best+'s':'–';
+ $('ml').innerHTML=p.map(c=>`<button data-k="${c.k}">${c.term}</button>`).join('');
+ $('mr').innerHTML=sh(p).map(c=>`<button data-k="${c.k}">${c.def}</button>`).join('');
+ mint=setInterval(()=>{mtime++;$('mt').textContent=mtime+'s'},1000)};
+const mclick=(side,e)=>{const b=e.target.closest('button');if(!b)return;
+ if(side==='l'){$('ml').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ms=b;return}
+ if(!ms){b.classList.add('miss');setTimeout(()=>b.classList.remove('miss'),320);return}
+ if(b.dataset.k===ms.dataset.k){b.classList.add('done');ms.classList.add('done');ms.classList.remove('sel');ms=null;mleft--;
+  const c=C.find(x=>x.k===b.dataset.k);st.box[c.k]=Math.max(st.box[c.k]||0,1);save();
+  if(!mleft){clearInterval(mint);if(!mx&&(!st.best||mtime<st.best)){st.best=mtime;save()}$('mb').textContent=st.best?st.best+'s':'–';$('mdone').hidden=false;$('mdone').textContent=`Done in ${mtime} seconds with ${mx} mistake${mx===1?'':'s'}. ${mx?'Your best time counts only with no mistakes.':''}`}}
+ else{mx++;$('mm').textContent=mx;b.classList.add('miss');setTimeout(()=>b.classList.remove('miss'),320)}};
+$('ml').onclick=e=>mclick('l',e);$('mr').onclick=e=>mclick('r',e);$('mnew').onclick=mnew;$('mf').onchange=mnew;
+
+/* sort */
+let ss=sh(S),si=0,sok=0;
+const sshow=()=>{const b=$('sbox');
+ if(si>=ss.length){b.innerHTML=`<p class="big">${sok} / ${ss.length}</p><p>You judged ${sok} answers the way an examiner would.</p><button class="pri" id="sa">Try again</button>`;$('sa').onclick=()=>{ss=sh(S);si=0;sok=0;sshow()};return}
+ const s=ss[si];b.className='card '+tc(s.t);
+ b.innerHTML=`<div class="prog"><s style="width:${si/ss.length*100}%"></s></div><span class="tag">${TID[s.t].name}</span><div class="sq"><small>Question: ${s.q}</small>${s.a}</div><div class="bar"><button class="sec" data-v="1">Credited</button><button class="pri" data-v="0">Not credited</button></div><div id="sfb"></div>`;
+ b.querySelector('.bar').onclick=e=>{const x=e.target.closest('button');if(!x||$('sfb').innerHTML)return;const ok=+x.dataset.v===s.ok;if(ok)sok++;
+  $('sfb').innerHTML=`<p class="fb"><b>${ok?'Right.':'Not quite.'}</b> ${s.ok?'Credited':'Not credited'}: ${s.why}</p><button class="pri" id="sn">Next</button>`;$('sn').onclick=()=>{si++;sshow()};$('sn').focus()}};
+sshow();
+
+/* brain dump */
+let dint=null;
+$('dgo').onclick=()=>{clearInterval(dint);let s=180;$('dres').innerHTML='';$('dtext').focus();
+ const draw=()=>$('dt').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');draw();
+ dint=setInterval(()=>{s--;draw();if(s<=0){clearInterval(dint);$('dt').textContent='Time';dcheck()}},1000)};
+const dcheck=()=>{clearInterval(dint);const t=TID[$('df').value];
+ $('dres').innerHTML=`<div class="card ${tc(t.id)}"><h3>Did your brain dump include…</h3><ul class="chk">${t.chk.map((c,i)=>`<li><label><input type="checkbox" id="dk${i}"> <span>${c}</span></label></li>`).join('')}</ul><p id="dsc" class="small muted">Tick what you included.</p><details><summary>Show the notes to fill your gaps</summary><ul class="notes">${t.pts.map(p=>`<li><b>${p[0]}</b>: ${p[1]}</li>`).join('')}</ul><p><b>Case study:</b> ${t.cs}</p></details></div>`;
+ $('dres').onchange=()=>{const n=$('dres').querySelectorAll('input:checked').length;$('dsc').textContent=`${n} of ${t.chk.length}. ${n===t.chk.length?'Secure.':'Add the missing ones to your revision list.'}`}};
+$('dtext').value=st.dump||'';$('dtext').oninput=()=>{st.dump=$('dtext').value;save()};
+$('dcheck').onclick=dcheck;$('df').onchange=()=>{clearInterval(dint);$('dt').textContent='3:00';$('dres').innerHTML=''};
+
+/* exam */
+let ei=0;
+const eshow=()=>{const e=E[ei];
+ $('el').innerHTML=E.map((x,i)=>`<button aria-pressed="${i===ei}" data-i="${i}">${['Synergy','Regulators','Funding','Bad publicity','Promotion tech','Planning tools','Global village','Censorship'][i]} [${x.m}]</button>`).join('');
+ $('ebox').className='card '+tc(e.t);
+ $('ebox').innerHTML=`<span class="tag">${TID[e.t].name} · ${e.m} marks · about ${Math.round(e.m*1.5)} minutes</span><p class="eq">${e.q}</p>
+ <label for="eans" class="small muted">Your answer</label><textarea id="eans"></textarea>
+ <details style="margin-top:14px"><summary><b>Mark it</b></summary><ul class="chk">${e.p.map((p,i)=>`<li><label><input type="checkbox" id="ep${i}"> <span>${p}</span></label></li>`).join('')}</ul><p id="esc" class="fb"></p>
+ <div class="model"><h3>Model answer</h3><p style="margin:0">${e.a}</p></div></details>`;
+ const a=$('eans');try{a.value=(st.ans||{})[e.k]||''}catch(x){}
+ a.oninput=()=>{st.ans=st.ans||{};st.ans[e.k]=a.value;save()};
+ const sc=()=>{const n=$('ebox').querySelectorAll('.chk input:checked').length;
+  $('esc').textContent=e.m===8?`${n} of ${e.p.length} points. ${n>=6?'Likely Level 3 (6 to 8 marks).':n>=3?'Likely Level 2 (3 to 5 marks).':'Likely Level 1 (1 to 2 marks).'} Without a real, specific campaign, the most you can get is 2.`:`Estimated mark: ${Math.min(n,e.m)} out of ${e.m}.`};
+ $('ebox').querySelector('.chk').onchange=sc;sc()};
+$('el').onclick=e=>{const b=e.target.closest('button');if(b){ei=+b.dataset.i;eshow()}};
+eshow();
+
+/* progress */
+const conf=t=>{const cs=C.filter(c=>c.t===t.id);const qq=Q.filter(q=>q.t===t.id&&q.k in st.qz);
+ const a=cs.reduce((s,c)=>s+(st.box[c.k]||0),0)/(cs.length*3);
+ const b=qq.length?qq.reduce((s,q)=>s+st.qz[q.k],0)/qq.length:null;
+ return Math.round(100*(b===null?a:(a+b)/2))};
+const prog=()=>{const r=T.map(t=>({t,c:conf(t)}));
+ const nx=r.slice().sort((a,b)=>b.t.n*(100-b.c)-a.t.n*(100-a.c))[0];
+ $('next').innerHTML=`<h3 style="color:#fff">Revise next: <b>${nx.t.name}</b></h3><p style="margin:0 0 12px;color:#d9d4e4">It comes up in ${nx.t.n} of 10 papers and your confidence is ${nx.c}%.</p><button class="pri" id="go">Start with the notes</button>`;
+ $('go').onclick=()=>{cur=nx.t.id;learn();location.hash='learn'};
+ $('pg').innerHTML=r.map(({t,c})=>`<div class="pr lo${t.lo}"><span>${t.name} <span class="muted small">(${t.n}/10)</span></span><i><s style="width:${c}%"></s></i><b>${c}%</b></div>`).join('')};
+$('reset').onclick=()=>{if($('reset').dataset.sure){st={box:{},qz:{},best:null};save();$('rmsg').textContent='Progress cleared.';$('reset').textContent='Reset my progress';delete $('reset').dataset.sure;prog();boxes()}else{$('reset').dataset.sure='1';$('reset').textContent='Press again to confirm';$('rmsg').textContent='This clears flashcards, quiz results and saved answers.'}};
+
+/* routing */
+const V=['learn','cards','quiz','match','sort','dump','exam','progress'];
+const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='learn';
+ V.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
+ document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',false)||a.getAttribute('href')==='#'+h&&a.setAttribute('aria-current','page'));
+ if(h==='match'&&!$('ml').innerHTML)mnew();if(h==='progress')prog();if(h==='cards')boxes()};
+addEventListener('hashchange',()=>{route();$('tabs').scrollIntoView({block:'start'})});route();
+
+addEventListener('claude:export',e=>e.detail.setRows('#v-cards',C.map(c=>({Topic:TID[c.t].name,Term:c.term,Meaning:c.def,Box:['New','Learning','Nearly','Secure'][st.box[c.k]||0]}))));
+}
+</script>
+</body>
+</html>
