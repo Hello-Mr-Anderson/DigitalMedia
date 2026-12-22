@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unit 6 revision</title>
-<meta name="claude:search" content="A revision website for OCR Level 3 Digital Media Unit 6, Social media and globalisation, built around the topics that come up most often in the exam. Learners read short topic notes, then test themselves with flashcards, quizzes, a match-up game, a credited-or-not sorting task, timed brain dumps and self-marked exam questions. A dark globe of connected nodes heads the page, with bars showing how often each topic has been examined, and a progress view suggests what to revise next.">
+<meta name="claude:search" content="A revision website for OCR Level 3 Digital Media Unit 6, Social media and globalisation, built around the topics that come up most often in the exam. Learners read short topic notes, then test themselves with flashcards, quizzes that point to notes when an answer is wrong, a match-up game, a credited-or-not sorting task, a typed vocabulary test of specification terms, timed brain dumps and self-marked exam questions. A dark globe of connected nodes heads the page, with bars showing how often each topic has been examined, and a progress view suggests what to revise next.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -88,7 +88,7 @@ nav#tabs a[aria-current=page]{background:var(--deep);color:#fff}
 .card{background:var(--soft);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
 </style>
 <nav id="tabs" aria-label="Revision activities"><div class="wrap">
- <a href="#learn">Learn</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#match">Match up</a><a href="#sort">Credited or not?</a><a href="#dump">Brain dump</a><a href="#exam">Exam practice</a><a href="#progress">My progress</a>
+ <a href="#learn">Learn</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#match">Match up</a><a href="#sort">Credited or not?</a><a href="#vocab">Vocabulary test</a><a href="#dump">Brain dump</a><a href="#exam">Exam practice</a><a href="#progress">My progress</a>
 </div></nav>
 
 <style>
@@ -176,6 +176,20 @@ nav#tabs a[aria-current=page]{background:var(--deep);color:#fff}
 </div></section>
 
 <style>
+.vq{font-size:clamp(19px,2.4vw,23px);font-weight:500;background:var(--bg);border-radius:14px;padding:18px;margin:12px 0}
+.vq small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-bottom:6px}
+#vin{width:100%;max-width:520px;min-height:48px;font-size:18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 14px;color:var(--ink)}
+.wl{columns:2 18em;column-gap:24px}.wl div{break-inside:avoid;margin-bottom:14px}.wl h3{font-size:16px;margin:0 0 6px;color:var(--pkt)}.wl p{margin:0 0 6px}
+</style>
+<section id="v-vocab" class="view band"><div class="wrap">
+ <h2>Vocabulary test</h2>
+ <p class="muted">Every key term from the Unit 6 specification. Read the meaning and type the term. Close spelling counts.</p>
+ <div class="bar"><label for="vf">Learning outcome</label><select id="vf"><option value="all">All, LO1 to LO3</option><option value="1">LO1 Understand social media</option><option value="2">LO2 Impact and regulation</option><option value="3">LO3 How industries use it</option></select><button id="vgo" class="pri">Start 10 words</button><button id="vlist">Show the word list</button></div>
+ <div class="card" id="vbox"></div>
+ <div id="vwords" class="card" style="margin-top:16px" hidden></div>
+</div></section>
+
+<style>
 textarea{width:100%;min-height:220px;font-size:16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:14px;line-height:1.5}
 .timer{font-size:clamp(40px,6vw,56px);font-weight:700;line-height:1;color:var(--tlt)}
 .chk{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
@@ -196,12 +210,13 @@ textarea{width:100%;min-height:220px;font-size:16px;border-radius:14px;border:2p
 .ql{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .ql button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
 .eq{font-size:clamp(18px,2.2vw,22px);font-weight:500;margin:10px 0}
+.chkp{border:2px solid var(--yl);margin-top:10px}.chkp h3{font-size:16px;margin-bottom:4px}
 .model{background:var(--bg);border-radius:14px;padding:14px 16px;border:2px solid var(--tl)}
 </style>
 <section id="v-exam" class="view band"><div class="wrap">
  <h2>Exam practice</h2>
  <p class="muted">Answer in the box as you would in the exam. Then open the mark points, tick what you included, and compare with the model answer.</p>
- <div class="ql" id="el" role="group" aria-label="Questions"></div>
+ <div class="bar"><label for="esel">Question</label><select id="esel" style="max-width:100%"></select><button id="eprev">Previous</button><button id="enext">Next</button><button id="erand" class="sec">Random</button></div>
  <div class="card" id="ebox"></div>
 </div></section>
 
@@ -216,7 +231,7 @@ textarea{width:100%;min-height:220px;font-size:16px;border-radius:14px;border:2p
 <section id="v-progress" class="view band"><div class="wrap">
  <h2>My progress</h2>
  <div class="next" id="next"></div>
- <p class="muted small">Confidence comes from your flashcard boxes and quiz answers. It is saved in this browser only.</p>
+ <p class="muted small">Confidence comes from your flashcard boxes and quiz answers. It is saved in this browser only. <span id="vb"></span></p>
  <div class="pg" id="pg"></div>
  <div class="bar" style="margin-top:20px"><button id="reset">Reset my progress</button><span id="rmsg" class="small muted"></span></div>
 </div></section>
@@ -297,59 +312,105 @@ const C=[
 ['con','The Long Tail','Chris Anderson: many niche products can each find a small audience online'],['con','Gatekeeper','Someone who controls what is published, such as a record label'],['con','On demand','Watching or listening when you choose, not at a set time'],['con','Algorithm','The system that decides what each user is shown'],['con','UGC','User-generated content: made by audiences, not companies']
 ].map((c,i)=>({k:'c'+i,t:c[0],term:c[1],def:c[2]}));
 const Q=[
-['syn','A poster at a bus stop has a QR code that opens a TikTok filter. This is an example of…',['Blended marketing','Self-regulation','Crowdsourcing','Aggregation'],0,'It mixes traditional (poster) and online (TikTok) methods.'],
-['syn','Which plan shows synergy between two channels?',['The same post copied to Facebook and Instagram','An Instagram clue that sends fans to a YouTube trailer with the same hashtag','A different game promoted on each channel','A radio advert and a poster'],1,'Different content, one campaign, each channel sending people to the other.'],
-['syn','In June 2026, what was the most an 8 mark answer could get if its examples were not specific to a real campaign?',['2 marks','4 marks','6 marks','No limit'],0,'Generic examples were capped at 2 out of 8.'],
-['syn','Why does a compare answer need words such as "whereas" and "both"?',['They are required by the spec','Answers with no direct comparison were capped at 4 in June 2024','They make the answer longer','Examiners count them'],1,'Two separate descriptions are not a comparison.'],
-['pro','Which of these is an interactive function?',['Instagram','A poll','An algorithm','LinkedIn'],1,'A poll lets users respond. Instagram and LinkedIn are products.'],
-['pro','Which was not accepted as a social media product in June 2026?',['TikTok','Facebook','Email','X'],2,'Email and websites are not social media products.'],
-['pro','Which channel best suits recruiting a video editor?',['LinkedIn','Snapchat','Pinterest','Spotify'],0,'LinkedIn is built for professional networking and jobs.'],
-['reg','Which body makes sure influencers label paid posts?',['IPSO','ASA','ICO','BBFC'],1,'The ASA enforces the CAP Code on adverts.'],
-['reg','Which Act gives Ofcom powers over online platforms?',['Online Safety Act 2023','Data Protection Act 2018','Communications Act 1985','Copyright Act 1988'],0,'The Online Safety Act 2023.'],
-['reg','"The Data Protection Act" is given as a regulatory body. Is it credited?',['Yes','No, it is a law; the ICO is the body','Yes, if explained','Only for 1 mark'],1,'A law is not a regulatory body.'],
-['reg','When does the ASA act on adverts?',['Before every advert is posted','After adverts appear, through complaints and monitoring','Only on TV adverts','Never on social media'],1,'Saying the ASA checks every advert first was not credited in June 2026.'],
-['ben','Life in a Day (2011) is an example of…',['Collaboration through user-generated content','Viral negative publicity','Cultural censorship','Aggregation'],0,'More than 80,000 public videos were edited into one film.'],
-['ben','Who described participatory culture?',['Marshall McLuhan','Henry Jenkins','Chris Anderson','Stanley Cohen'],1,'Henry Jenkins.'],
-['ben','Which is collaboration, not promotion?',['Posting a trailer','Fans voting on a LEGO Ideas design that becomes a real set','A paid Instagram advert','A billboard'],1,'The audience helps decide and make the product.'],
-['neg','A user posts insults only to get a reaction. This is…',['Trolling','A moral panic','Second screening','Cultural imperialism'],0,'Trolling aims to provoke.'],
-['neg','What happened after the 2019 Sonic the Hedgehog trailer backlash?',['The film was cancelled','The character was redesigned and the release moved to February 2020','Nothing changed','It went straight to streaming'],1,'The release moved to 14 February 2020.'],
-['neg','Which is a disadvantage of globalisation for a media company?',['Cyberbullying of a user','Competition from much larger global companies','Screen time','Second screening'],1,'User problems were not credited as globalisation issues in June 2026.'],
-['rea','Who came up with the "global village"?',['Henry Jenkins','Marshall McLuhan','Howard Rheingold','Don Tapscott'],1,'Marshall McLuhan, in the 1960s.'],
-['rea','Which statement would an examiner not credit?',['Fans abroad can watch with subtitles','Everyone in the world uses social media','Hashtags can trend across borders','Posts can be shared into new countries'],1,'It is a sweeping, untrue claim.'],
-['fun','"Kickstarter and GoFundMe" are given as two ways to raise funds. How many ways are credited?',['Two','One: both are crowdfunding','None','Three'],1,'They are the same method.'],
-['fun','How much did the Veronica Mars Kickstarter raise?',['About $570,000','About $2 million','About $5.7 million','About $57 million'],2,'$5,702,153 against a $2 million goal.'],
-['too','Which is a credited online planning tool?',['Email','Trello','Instagram','Skype'],1,'Email was too generic in June 2025, and Skype has closed.'],
-['too','Reach is…',['The number of people who saw a post','The number of likes','The number of sales','The number of times a post was shown'],0,'Impressions count the times shown.'],
-['too','Hootsuite bringing several channels into one dashboard is…',['Aggregation','SEO','Crowdfunding','Synergy'],0,'Aggregation tools were credited in June 2023.'],
-['bia','Mostly seeing views that match your own is…',['An echo chamber','Ideology','Synergy','The Long Tail'],0,'Algorithms can make it worse.'],
-['bia','Which country blocks YouTube and Instagram, so people use Weibo and Douyin?',['Japan','China','Nepal','Brazil'],1,'China. Nepal\'s 2025 ban was lifted after days.'],
-['con','Which was not accepted as a technology to promote products in June 2026?',['Algorithms','Hashtags','Influencers','Live streaming'],2,'Influencers are people. Phones were also not accepted.'],
-['con','The Long Tail was described by…',['Chris Anderson','Stanley Cohen','David Gauntlett','Henry Jenkins'],0,'Chris Anderson.'],
-['con','A record label deciding which artists are released is acting as a…',['Prosumer','Gatekeeper','Troll','Aggregator'],1,'Social media lets creators go around gatekeepers.']
-].map((q,i)=>({k:'q'+i,t:q[0],q:q[1],o:q[2],a:q[3],why:q[4]}));
+['syn','A poster at a bus stop has a QR code that opens a TikTok filter. This is an example of…',['Blended marketing','Self-regulation','Crowdsourcing','Aggregation'],0,'It mixes traditional (poster) and online (TikTok) methods.',2],
+['syn','Which plan shows synergy between two channels?',['The same post copied to Facebook and Instagram','An Instagram clue that sends fans to a YouTube trailer with the same hashtag','A different game promoted on each channel','A radio advert and a poster'],1,'Different content, one campaign, each channel sending people to the other.',0],
+['syn','In June 2026, what was the most an 8 mark answer could get if its examples were not specific to a real campaign?',['2 marks','4 marks','6 marks','No limit'],0,'Generic examples were capped at 2 out of 8.',-1],
+['syn','Why does a compare answer need words such as "whereas" and "both"?',['They are required by the spec','Answers with no direct comparison were capped at 4 in June 2024','They make the answer longer','Examiners count them'],1,'Two separate descriptions are not a comparison.',-1],
+['syn','Content that people choose to share, such as a filter or a challenge, is…',['Viral marketing','Targeted marketing','Blended marketing','Self-regulation'],0,'Viral content spreads because the audience passes it on.',4],
+['syn','A campaign posts on TikTok at 7pm because its audience is 16 to 24. This is…',['Targeted marketing','Blended marketing','Aggregation','Crowdfunding'],0,'Channel, content and timing are chosen for a defined audience.',3],
+['syn','Which is not needed for synergy across channels?',['The same hashtag and look','Content adapted to each channel','Channels that link to each other','Exactly the same post on every channel'],3,'Copying one post everywhere is repetition, not synergy.',1],
+['syn','Which example is specific enough for an 8 mark answer?',['Barbie (2023): a selfie generator put fans into the poster, shared on Instagram','A film used hashtags','The company posted every day','Influencers talked about it'],0,'It names the product, the tool, the channel and the date.',-2],
+['pro','Which of these is an interactive function?',['Instagram','A poll','An algorithm','LinkedIn'],1,'A poll lets users respond. Instagram and LinkedIn are products.',2],
+['pro','Which was not accepted as a social media product in June 2026?',['TikTok','Facebook','Email','X'],2,'Email and websites are not social media products.',-1],
+['pro','Which channel best suits recruiting a video editor?',['LinkedIn','Snapchat','Pinterest','Spotify'],0,'LinkedIn is built for professional networking and jobs.',4],
+['pro','Which is a multimedia function?',['AR filters','Tagging','Sharing','Liking'],0,'Filters change images and video. The others are interactive.',3],
+['pro','Which is a media industry use rather than an individual use?',['Sharing holiday photos','Releasing an official trailer','Following a hobby','Chatting in a group'],1,'Companies use social media to promote and distribute.',1],
+['pro','Duets and stitches on TikTok are examples of…',['Interactive functions','Regulators','Funding methods','Metrics'],0,'They let users respond to and build on a video.',2],
+['reg','Which body makes sure influencers label paid posts?',['IPSO','ASA','ICO','BBFC'],1,'The ASA enforces the CAP Code on adverts.',1],
+['reg','Which Act gives Ofcom powers over online platforms?',['Online Safety Act 2023','Data Protection Act 2018','Communications Act 1985','Copyright Act 1988'],0,'The Online Safety Act 2023.',0],
+['reg','"The Data Protection Act" is given as a regulatory body. Is it credited?',['Yes','No, it is a law; the ICO is the body','Yes, if explained','Only for 1 mark'],1,'A law is not a regulatory body.',3],
+['reg','When does the ASA act on adverts?',['Before every advert is posted','After adverts appear, through complaints and monitoring','Only on TV adverts','Never on social media'],1,'Saying the ASA checks every advert first was not credited in June 2026.',1],
+['reg','Which body regulates member newspapers, including their websites?',['IPSO','Ofcom','ASA','ICO'],0,'IPSO applies the Editors\' Code.',2],
+['reg','What is the most Ofcom can fine a platform under the Online Safety Act?',['£18 million or 10% of worldwide revenue, whichever is greater','£500','1% of UK revenue','It cannot fine'],0,'Large fines push platforms to moderate more.',0],
+['reg','A platform removes a post that breaks its community guidelines. This is…',['Self-regulation','Legislation','Cultural imperialism','Aggregation'],0,'The platform enforces its own rules.',4],
+['reg','Why might a film company have a social media policy for its staff?',['To stop leaks that spoil planned marketing','To get more followers','To choose actors','To raise funds'],0,'A leak from set could reveal the plot and waste campaign money.',5],
+['reg','Which body enforces UK GDPR?',['ICO','IPSO','ASA','Ofcom'],0,'The Information Commissioner\'s Office.',3],
+['ben','Life in a Day (2011) is an example of…',['Collaboration through user-generated content','Viral negative publicity','Cultural censorship','Aggregation'],0,'More than 80,000 public videos were edited into one film.',-2],
+['ben','Who described participatory culture?',['Marshall McLuhan','Henry Jenkins','Chris Anderson','Stanley Cohen'],1,'Henry Jenkins.',3],
+['ben','Which is collaboration, not promotion?',['Posting a trailer','Fans voting on a LEGO Ideas design that becomes a real set','A paid Instagram advert','A billboard'],1,'The audience helps decide and make the product.',2],
+['ben','Who wrote about Wikinomics?',['Tapscott and Williams','Marshall McLuhan','Chris Anderson','Stanley Cohen'],0,'Wikinomics describes mass collaboration online.',2],
+['ben','Which shows technology or innovation being shared?',['An animator posts a tutorial on a new technique','A celebrity posts a selfie','A brand posts a discount','A user blocks a troll'],0,'Others can learn and use the method.',1],
+['ben','Breaking down geographical boundaries is called…',['Connectivity','Proliferation','Bias','Aggregation'],0,'People and ideas link across borders.',0],
+['neg','A user posts insults only to get a reaction. This is…',['Trolling','A moral panic','Second screening','Cultural imperialism'],0,'Trolling aims to provoke.',1],
+['neg','What happened after the 2019 Sonic the Hedgehog trailer backlash?',['The film was cancelled','The character was redesigned and the release moved to February 2020','Nothing changed','It went straight to streaming'],1,'The release moved to 14 February 2020.',-2],
+['neg','Which is a disadvantage of globalisation for a media company?',['Cyberbullying of a user','Competition from much larger global companies','Screen time','Second screening'],1,'User problems were not credited as globalisation issues in June 2026.',4],
+['neg','Who described moral panics and folk devils?',['Stanley Cohen','Henry Jenkins','Howard Rheingold','Chris Anderson'],0,'Stanley Cohen.',5],
+['neg','Cultural imperialism means…',['One powerful culture dominating others','Blocking platforms','Many people funding a project','Seeing only views you agree with'],0,'Local culture can be squeezed out.',4],
+['neg','Which is an effect of trolling on a media company?',['Paying for more moderators','More free promotion','Lower data costs','Better search results'],0,'Abuse on its pages can cost money and put off advertisers.',2],
+['neg','Cyberbullying is different from trolling because it…',['Is repeated and targets a person','Is always anonymous','Only happens on TikTok','Is legal'],0,'Trolling aims for any reaction; cyberbullying targets someone.',0],
+['rea','Who came up with the "global village"?',['Henry Jenkins','Marshall McLuhan','Howard Rheingold','Don Tapscott'],1,'Marshall McLuhan, in the 1960s.',4],
+['rea','Which statement would an examiner not credit?',['Fans abroad can watch with subtitles','Everyone in the world uses social media','Hashtags can trend across borders','Posts can be shared into new countries'],1,'It is a sweeping, untrue claim.',-1],
+['rea','Who described the "electronic agora"?',['Howard Rheingold','Stanley Cohen','David Gauntlett','Chris Anderson'],0,'Online spaces as a public meeting place.',5],
+['rea','Which is a personal purpose of social media?',['Entertainment','Recruitment','Promoting a product','Finding clients'],0,'The others are professional.',0],
+['rea','Globalisation means…',['Countries, people and cultures becoming more connected','Selling only online','Using every platform','Blocking foreign content'],0,'Be precise: it is about connection between countries.',3],
+['fun','"Kickstarter and GoFundMe" are given as two ways to raise funds. How many ways are credited?',['Two','One: both are crowdfunding','None','Three'],1,'They are the same method.',-1],
+['fun','How much did the Veronica Mars Kickstarter raise?',['About $570,000','About $2 million','About $5.7 million','About $57 million'],2,'$5,702,153 against a $2 million goal.',-2],
+['fun','Patreon is an example of…',['Membership crowdfunding','A regulator','A planning tool','Aggregation'],0,'Fans pay regularly to support a creator.',0],
+['fun','An open casting call posted on X is a way to…',['Find personnel','Generate funding','Measure reach','Regulate content'],0,'It finds people to work on the project.',3],
+['fun','An Instagram poll on which character should return helps a company to…',['Generate ideas','Find staff','Raise funds','Moderate comments'],0,'It asks the audience before the product is made.',2],
+['fun','A drinks brand pays a creator to show its product in videos. This is…',['Sponsorship','Crowdsourcing','Trolling','Self-regulation'],0,'A second funding method, different from crowdfunding.',1],
+['too','Which is a credited online planning tool?',['Email','Trello','Instagram','Skype'],1,'Email was too generic in June 2025, and Skype has closed.',0],
+['too','Reach is…',['The number of people who saw a post','The number of likes','The number of sales','The number of times a post was shown'],0,'Impressions count the times shown.',3],
+['too','Hootsuite bringing several channels into one dashboard is…',['Aggregation','SEO','Crowdfunding','Synergy'],0,'Aggregation tools were credited in June 2023.',2],
+['too','Engagement measures…',['Likes, comments and shares','The number of followers only','Website speed','Production costs'],0,'It shows how much people responded.',3],
+['too','Using keywords so content appears in search results is…',['SEO','Aggregation','Synergy','Crowdsourcing'],0,'Search engine optimisation.',4],
+['too','Why does Trello suit a team in different countries?',['Everyone sees tasks and deadlines on one shared board at any time','It shows TV programmes','It runs adverts','It removes trolls'],0,'Link the feature to time zones or distance.',1],
+['too','Conversions are…',['Clicks or sales that result from a post','The number of shares','The time a video is watched','Comments'],0,'They show whether a post made people act.',3],
+['bia','Mostly seeing views that match your own is…',['An echo chamber','Ideology','Synergy','The Long Tail'],0,'Algorithms can make it worse.',2],
+['bia','Which country blocks YouTube and Instagram, so people use Weibo and Douyin?',['Japan','China','Nepal','Brazil'],1,'China. Nepal\'s 2025 ban was lifted after days.',4],
+['bia','Ideology is…',['A set of beliefs and values about how society should be','A type of advert','A planning tool','A funding method'],0,'Posts, adverts and influencers can all carry an ideology.',1],
+['bia','Why did Nepal block 26 platforms in 2025?',['They had not registered with the government','They were too expensive','They had closed','They were hacked'],0,'The ban was lifted days later after protests.',5],
+['bia','How can cultural censorship affect production?',['A separate version may be made with content removed','It always makes products cheaper','It has no effect','It increases likes'],0,'Focus on what the producer has to change.',3],
+['con','Which was not accepted as a technology to promote products in June 2026?',['Algorithms','Hashtags','Influencers','Live streaming'],2,'Influencers are people. Phones were also not accepted.',4],
+['con','The Long Tail was described by…',['Chris Anderson','Stanley Cohen','David Gauntlett','Henry Jenkins'],0,'Chris Anderson.',3],
+['con','A record label deciding which artists are released is acting as a…',['Prosumer','Gatekeeper','Troll','Aggregator'],1,'Social media lets creators go around gatekeepers.',2],
+['con','Posting about a TV show while watching it is…',['Second screening','Streaming','Trolling','Aggregation'],0,'A change in how audiences consume media.',0],
+['con','A musician uploads a song straight to SoundCloud. This mainly changes…',['Distribution','Regulation','Censorship','Ideology'],0,'No label is needed to release it.',2],
+['con','A prosumer is…',['A consumer who also produces content','A professional regulator','A paid advert','A planning tool'],0,'Linked to UGC and participatory culture.',1]
+].map((q,i)=>({k:'q'+i,t:q[0],q:q[1],o:q[2],a:q[3],why:q[4],p:q[5]}));
 const S=[
-['reg','Name a regulatory body','"Ofcom"',1,'A correct UK regulatory body.'],
-['reg','Name a regulatory body','"The Data Protection Act"',0,'This is a law. The ICO is the body.'],
-['fun','Identify two ways to fund a product','"Kickstarter and GoFundMe"',0,'Both are crowdfunding, so only one way.'],
-['fun','Identify two ways to fund a product','"Crowdfunding, and sponsorship from a brand"',1,'Two different methods.'],
-['too','Identify an online planning tool','"Email"',0,'Too generic: not credited in June 2025.'],
-['too','Identify an online planning tool','"Trello"',1,'A real collaborative planning tool.'],
-['rea','Explain global reach','"Everyone in the world uses social media, so everyone sees it."',0,'Sweeping and untrue.'],
-['neg','Identify an issue that social media products face with globalisation','"Cyberbullying"',0,'A user issue: not credited in June 2026.'],
-['neg','Identify an issue that social media products face with globalisation','"Different laws and censorship in each country"',1,'A genuine globalisation issue.'],
-['con','Identify a technology used to promote media products','"Influencers"',0,'Influencers are people, not technologies.'],
-['con','Identify a technology used to promote media products','"Algorithms that recommend content"',1,'Credited as a technology.'],
-['reg','How does the ASA oversee adverts?','"It checks every advert before it is posted."',0,'It acts once adverts appear.'],
-['pro','Identify a social media product','"Netflix"',0,'A streaming service, not social media.'],
-['pro','Identify an interactive function','"Instagram"',0,'A product, not a function.'],
-['pro','Identify an interactive function','"Polls in Stories"',1,'A function that lets users respond.'],
-['ben','How can producers collaborate with audiences?','"Post a trailer on YouTube."',0,'Promotion, not collaboration.'],
-['syn','Use a specific campaign example','"Netflix used a TikTok dance trend for Wednesday in 2022."',1,'Specific product, channel and date.'],
-['syn','Use a specific campaign example','"They used hashtags to promote the game."',0,'Could fit any game: capped at 2 in June 2026.']
-].map((s,i)=>({k:'s'+i,t:s[0],q:s[1],a:s[2],ok:s[3],why:s[4]}));
+['reg','Name a regulatory body','"Ofcom"',1,'A correct UK regulatory body.',0],
+['reg','Name a regulatory body','"The Data Protection Act"',0,'This is a law. The ICO is the body.',3],
+['fun','Identify two ways to fund a product','"Kickstarter and GoFundMe"',0,'Both are crowdfunding, so only one way.',-1],
+['fun','Identify two ways to fund a product','"Crowdfunding, and sponsorship from a brand"',1,'Two different methods.',1],
+['too','Identify an online planning tool','"Email"',0,'Too generic: not credited in June 2025.',-1],
+['too','Identify an online planning tool','"Trello"',1,'A real collaborative planning tool.',0],
+['rea','Explain global reach','"Everyone in the world uses social media, so everyone sees it."',0,'Sweeping and untrue.',-1],
+['neg','Identify an issue that social media products face with globalisation','"Cyberbullying"',0,'A user issue: not credited in June 2026.',-1],
+['neg','Identify an issue that social media products face with globalisation','"Different laws and censorship in each country"',1,'A genuine globalisation issue.',4],
+['con','Identify a technology used to promote media products','"Influencers"',0,'Influencers are people, not technologies.',-1],
+['con','Identify a technology used to promote media products','"Algorithms that recommend content"',1,'Credited as a technology.',4],
+['reg','How does the ASA oversee adverts?','"It checks every advert before it is posted."',0,'It acts once adverts appear.',1],
+['pro','Identify a social media product','"Netflix"',0,'A streaming service, not social media.',-1],
+['pro','Identify an interactive function','"Instagram"',0,'A product, not a function.',2],
+['pro','Identify an interactive function','"Polls in Stories"',1,'A function that lets users respond.',2],
+['ben','How can producers collaborate with audiences?','"Post a trailer on YouTube."',0,'Promotion, not collaboration.',2],
+['syn','Use a specific campaign example','"Netflix used a TikTok dance trend for Wednesday in 2022."',1,'Specific product, channel and date.',-2],
+['syn','Use a specific campaign example','"They used hashtags to promote the game."',0,'Could fit any game: capped at 2 in June 2026.',-1],
+['neg','Give an example of viral negative publicity','"The Sonic the Hedgehog trailer (2019) was mocked in memes, so the character was redesigned."',1,'Real product, how it spread and the effect.',3],
+['neg','Give an example of viral negative publicity','"A film that did badly at the cinema."',0,'No social media, and nothing went viral.',3],
+['rea','Explain the global village','"McLuhan meant everyone lives close together, like in a village."',0,'It is about media connecting people, not where they live.',4],
+['rea','Explain the global village','"Media connects people so closely that the world feels like one community."',1,'An accurate meaning.',4],
+['too','Explain why a tool suits a team in different countries','"It is easy to use."',0,'Fits any tool: no link to distance or time zones.',1],
+['fun','Identify a way to find personnel','"Post a job advert on LinkedIn, where editors list their skills."',1,'A real way to find staff.',3],
+['fun','Identify a way to find personnel','"Post an advert on TikTok so people buy tickets."',0,'That finds an audience, not staff.',3],
+['bia','Explain how bias affects audience responses','"Bias is when people are biased."',0,'A circular definition with no specific content.',-1],
+['ben','Give a benefit of social media for creators','"They can see analytics and change what they post."',1,'A creator benefit, explained.',4],
+['syn','Explain blended marketing','"Using Instagram and TikTok together."',0,'Two online channels: synergy, but not blended.',2]
+].map((s,i)=>({k:'s'+i,t:s[0],q:s[1],a:s[2],ok:s[3],why:s[4],p:s[5]}));
 const E=[
 {t:'syn',m:8,q:'Compare how two social media channels have been used to promote one film or television programme. Use examples to support your answer.',
- p:['Named one real film or programme','Specific content on channel 1','Specific content on channel 2','A comparing word in each paragraph','A reason each content type suits its channel','A similarity or link between the channels (synergy)','A final judgement'],
+ cap:'Without a real, specific campaign, the most you can get is 2.',p:['Named one real film or programme','Specific content on channel 1','Specific content on channel 2','A comparing word in each paragraph','A reason each content type suits its channel','A similarity or link between the channels (synergy)','A final judgement'],
  a:'Netflix promoted Wednesday in 2022 using TikTok and Twitter, now X. On TikTok the promotion was mostly made by fans, who recreated the dance scene to Lady Gaga\'s "Bloody Mary". In contrast, on Twitter the official account shared the clip and spoke to fans as if it were Wednesday herself. TikTok is built around short video and copying trends, so viewers could join in, whereas Twitter is mainly text, which suited quick, funny replies in the character\'s voice. Both channels kept the same dark humour, so they felt like one campaign, and the Twitter account commented on the TikTok trend, which created synergy. Overall, TikTok was stronger for spreading awareness, while Twitter was better for building a relationship with existing fans.'},
 {t:'reg',m:3,q:'Identify one UK regulatory body and explain how it influences what content creators post on social media.',
  p:['Named a real UK regulatory body','Said what rule or code it applies','Explained the effect on what creators post'],
@@ -371,8 +432,101 @@ const E=[
  a:'McLuhan meant that electronic media connects people so closely that the world feels like one small community. For example, when a game trailer is released on YouTube, fans in Japan, Brazil and the UK can watch and comment at the same time. Distance no longer stops them sharing the same experience, just as people in a village hear the same news.'},
 {t:'bia',m:3,q:'Explain one way in which cultural censorship can affect how a media product is promoted in another country.',
  p:['Accurate point about censorship in a country','Effect on promotion (what the producer does)','Developed consequence: cost, content or reach'],
- a:'In China, Instagram and YouTube are blocked, so a film company cannot use its normal accounts there. It would need a separate campaign on a local platform such as Weibo, which costs more and may mean removing images or topics that break local rules.'}
+ a:'In China, Instagram and YouTube are blocked, so a film company cannot use its normal accounts there. It would need a separate campaign on a local platform such as Weibo, which costs more and may mean removing images or topics that break local rules.'},
+{t:'con',m:3,q:'Identify three ways in which online technologies have changed how audiences consume media products.',
+ p:['A first change, such as watching on demand','A second, different change','A third, different change'],
+ a:'Audiences watch on demand instead of at a set time. They stream music instead of buying CDs. They second screen, posting about a programme while it is on TV.'},
+{t:'pro',m:4,q:'Identify and explain one difference between how an individual and a media company might use the same social media channel. Use an example.',
+ p:['A difference on one channel, naming both users','How the use differs','Why it differs, such as a commercial aim','A real, named example'],
+ a:'On Instagram an individual mainly shares personal moments with friends, whereas a media company promotes its products. The individual posts when they like, but the company plans posts around release dates and checks analytics. This is because the company has a commercial aim. For example, Netflix posts clips and cast interviews before a new series of Stranger Things so fans share them.'},
+{t:'pro',m:3,q:'Identify three functions of social media products that allow audiences to interact with a media product.',
+ p:['A first interactive function','A second, different function','A third, different function'],
+ a:'Polls in Stories. Live chat during a stream. Duets or stitches on TikTok.'},
+{t:'ben',m:4,q:'Identify and explain two ways in which social media helps technology and innovation to be shared.',
+ p:['A first way','How it spreads innovation','A second, different way','How it spreads innovation'],
+ a:'Professionals post tutorials on YouTube showing new techniques, so an animator in another country can learn the method for free and use it. Developers share work in online communities such as GitHub, where others test and improve it, so the tool develops faster than inside one company.'},
+{t:'ben',m:4,q:'A film company wants fans to feel they live in the story\'s world. Identify and explain two ways it could use social media to create a participatory culture.',
+ p:['A first way for fans to join in','Why fans feel involved','A second way, where fans create something','What this gives the company'],
+ a:'Fans could be sorted into groups from the story through an Instagram quiz, then share their badge and talk with others in the same group, so they feel part of the world. The company could ask fans to design costumes and post them with a hashtag, which makes them creators rather than an audience and gives free promotion. The Hunger Games (2012) did something similar, placing fans in districts on Facebook.'},
+{t:'neg',m:2,q:'Identify two disadvantages of globalisation for media companies.',
+ p:['A first disadvantage for the company','A second, different disadvantage'],
+ a:'Competition from much larger global companies. Content may be illegal or censored in some countries.'},
+{t:'reg',m:4,q:'Identify and explain two reasons why a media company would have a social media policy for its staff.',
+ p:['A first reason','Its consequence for the company','A second, different reason','Its consequence for the company'],
+ a:'To stop staff leaking confidential information: a runner who posts a photo from set could reveal the plot and spoil an expensive campaign. To protect the company\'s reputation: if an employee criticises a client on X, the post can spread and make sponsors lose trust.'},
+{t:'reg',m:3,q:'Explain one reason why social media is more difficult to regulate than broadcast television.',
+ p:['A valid reason','Why that makes it difficult','A contrast with television'],
+ a:'Users post a huge amount of content every minute, so it cannot all be checked before it goes live and harmful posts may spread before they are removed. In contrast, a TV programme is made by a licensed broadcaster that checks it before transmission.'},
+{t:'fun',m:2,q:'Identify two ways in which social media can be used to find personnel for a media project.',
+ p:['A first way to find people','A second, different way'],
+ a:'Post a job advert on LinkedIn. Share an open casting call on Instagram or X.'},
+{t:'too',m:4,q:'Identify and explain two ways in which social media measurement tools could help a media company during a campaign.',
+ p:['What a tool measures (way 1)','The action the company takes','A second way, such as aggregation','The benefit to the company'],
+ a:'They show which posts get most engagement, so if behind-the-scenes clips get more shares than posters, the company can make more of them. An aggregation tool such as Hootsuite brings results from several channels into one dashboard, so staff can compare channels quickly and move money to the one that works best.'},
+{t:'syn',m:3,q:'Explain how a media company could use blended marketing to create awareness of a new product.',
+ p:['Combines a traditional and an online method','Explains how one leads to the other','Explains why the mix reaches more people'],
+ a:'A film company could put posters at bus stops and run a TikTok campaign. The poster could carry a QR code that opens a TikTok filter, so people who see it join in online and share videos. This reaches older commuters who may not use TikTok as well as younger users, with one image and hashtag.'},
+{t:'syn',m:4,q:'Identify and explain how one social media campaign you have studied encouraged its target audience to share content.',
+ p:['A real campaign and tool named','How content was made to share','Why it suited the target audience','The effect for the producer'],
+ a:'The campaign for Barbie (2023) offered an online selfie generator that put users into the poster design. People added their photo and caption, then posted it on Instagram and X. This suited young adults who enjoy memes and showing their identity online. Every post worked as free word-of-mouth advertising.'},
+{t:'pro',m:8,q:'Compare how two social media products are used by individuals and by media industries. Use examples to support your answer.',
+ p:['Two products covered','Use by individuals on both','Use by media industries on both','Specific, real examples','A comparing word in each paragraph','Reasons linked to features','A similarity and a judgement'],cap:'Only individuals or only industries covered: maximum 4.',
+ a:'YouTube and Instagram are both used by individuals and by media industries, but for different reasons. An individual mostly uses YouTube to watch, such as a guitar tutorial, whereas on Instagram they are more likely to share their own life, because Stories suit personal photos while YouTube is built around searching for longer videos. Media industries also use them differently. Life in a Day (2011) was made from about 80,000 clips uploaded to YouTube, so YouTube was used for production as well as promotion. In contrast, Instagram reaches younger audiences with short, visual content: in 2020 the BBC World Service made a 10-minute documentary especially for Instagram. A similarity is that both let individuals act like media companies and earn from sponsors. Overall, individuals use them for entertainment and friendship, while companies want to build an audience.'},
+{t:'rea',m:3,q:'Explain how social media has increased the global reach of media products.',
+ p:['Reach beyond the country where it was made','How: sharing, subtitles or no distributor','Developed with an example or the global village'],
+ a:'Social media lets a product reach audiences beyond the country where it was made, because posts can be shared across borders. A K-pop video on YouTube can be watched with subtitles, so language is less of a barrier and no local distributor is needed. This reflects McLuhan\'s global village, as fans in different countries share the same culture at the same time.'}
 ].map((e,i)=>({...e,k:'e'+i}));
+
+const VO=[
+['UGC','Content made by audiences rather than media companies','1.1',['user generated content']],
+['Wikinomics','Mass collaboration online, described by Tapscott and Williams','1.1',[]],
+['The Long Tail','Online, many niche products can each find a small audience (Chris Anderson)','1.1',['long tail']],
+['Streaming','Watching or listening over the internet without keeping a copy','1.1',['stream']],
+['Distribution','Getting a media product to its audience','1.1',['distributing']],
+['Consumption','How audiences watch, listen to, read or play media','1.1',['consuming']],
+['Interactive features','Functions that let users respond, such as comments, polls and shares','1.2',['interactive feature','interactive functions','interactive function','interactivity']],
+['Multimedia features','Functions that combine video, audio, images and animation','1.2',['multimedia feature','multimedia functions','multimedia function','multimedia']],
+['Social media channel','A platform such as Instagram, TikTok or YouTube used to share content','1.2',['channel','platform','social media platform']],
+['Global reach','How far a product can travel to audiences in other countries','1.3',[]],
+['Globalisation','Countries, businesses, people and cultures becoming more connected','1.3',['globalization']],
+['Global village','McLuhan\'s idea that electronic media makes the world feel like one community','1.3',[]],
+['Electronic agora','Rheingold\'s idea of online spaces as a public meeting place for discussion','1.3',['agora']],
+['The Well','An early online community, started in 1985','1.3',['well']],
+['Hierarchy of needs','Maslow\'s model of human needs, used to explain why people use social media','1.3',['maslow','maslows hierarchy of needs','maslows hierarchy']],
+['Connectivity','Linking people and ideas across geographical boundaries','2.1',[]],
+['Collaboration','Working together to create a product','2.1',['collaborate']],
+['Innovation','A new idea, method or technology','2.1',[]],
+['Cyberbullying','Repeated online behaviour that targets and hurts a person','2.2',['cyber bullying']],
+['Trolling','Posting to provoke an angry reaction','2.2',['troll','trolls']],
+['Viral negative publicity','Criticism of a brand that spreads rapidly online','2.2',['negative publicity','viral publicity']],
+['Parody','A copy of something that exaggerates it to make fun of it','2.2',[]],
+['Meme','An image, video or phrase that is copied and changed as it spreads online','2.2',['memes']],
+['Sarcasm','Saying the opposite of what you mean, to mock something','2.2',[]],
+['Proliferation','Rapid growth and spread','2.2',[]],
+['Legislation','Laws passed by Parliament','2.3',['law','laws']],
+['Regulation','Rules, and the bodies that enforce them, controlling what media can do','2.3',['regulator','regulators']],
+['Code of practice','A set of rules an industry agrees to follow, such as the Editors\' Code','2.3',['codes of practice']],
+['Self-regulation','A platform or industry setting and enforcing its own rules','2.3',[]],
+['Censorship','Blocking or removing content','2.4',['cultural censorship']],
+['Bias','Favouring one side','2.4',['biased']],
+['Ideology','A set of beliefs and values about how society should be','2.4',[]],
+['Ethics','Ideas about what is right and wrong','2.4',['ethical']],
+['Crowdfunding','Many people each giving a small amount to fund a project','3.1',[]],
+['Crowdsourcing','Getting ideas, content or work from a large online group','3.1',[]],
+['Sponsorship','A brand paying to be linked with a creator or product','3.1',['sponsor','brand deal']],
+['Personnel','The people who work on a project','3.1',['staff']],
+['SEO','Using keywords so content is found in search results','3.2',['search engine optimisation','search engine optimization']],
+['Landing page','A web page built to make visitors take one action, such as signing up','3.2',[]],
+['Aggregation','Bringing content from several channels into one place','3.2',['aggregator','content aggregation']],
+['Social media measurement','Tracking how content performs against targets','3.2',['measurement','analytics','social media analytics']],
+['Storyboard','Drawn shots with timing, sound and camera notes','3.2',[]],
+['Synergy','Products or channels working together for a greater combined effect','3.3',[]],
+['Blended marketing','Online and traditional marketing used together','3.3',['blended']],
+['Targeted marketing','Choosing channel, content and timing for a defined audience','3.3',['targeting','target marketing']],
+['Viral marketing','Content designed so that people choose to share it','3.3',[]],
+['Trending','A topic with a sudden rise in posts','3.3',['trend','trends']]
+].map((v,i)=>({k:'v'+i,term:v[0],def:v[1],sp:v[2],alt:v[3]}));
+const SPN={'1.1':'1.1 How social media is used','1.2':'1.2 Comparing products','1.3':'1.3 Purpose of social media','2.1':'2.1 Positive impacts','2.2':'2.2 Negative impacts','2.3':'2.3 Legislation and regulation','2.4':'2.4 Ethics and censorship','3.1':'3.1 Ideas, funding, personnel','3.2':'3.2 Planning and data','3.3':'3.3 Reaching audiences'};
 
 /* storage */
 const K='u6rev1';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
@@ -388,6 +542,11 @@ const ex=new Date(2027,0,14);const dd=Math.round((ex-t0)/864e5);$('days').textCo
 const COL={1:'#00afb4',2:'#e50e6f',3:'#fdb215'};
 $('freq').innerHTML=T.map(t=>`<div class="fr"><span>${t.name}</span><i><s style="width:${t.n*10}%;background:${COL[t.lo]}"></s></i><span>${t.n} of 10</span></div>`).join('');
 $('nodes').innerHTML=[[70,92,'#fdb215'],[330,96,'#e50e6f'],[48,250,'#00afb4'],[336,300,'#fdb215'],[250,368,'#e50e6f'],[140,150,'#fff'],[250,130,'#fff'],[232,250,'#fff']].map(([x,y,c],i)=>i<5?`<circle cx="${x}" cy="${y}" r="17" fill="${c}"/><circle cx="${x}" cy="${y-4}" r="5.5" fill="#211c2e"/><path d="M${x-9} ${y+9}a9 7 0 0 1 18 0z" fill="#211c2e"/>`:`<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`).join('');
+
+/* check panel for wrong answers */
+const chk=(t,p)=>{const x=TID[t];const h=p>=0?`<b>${x.pts[p][0]}</b>: ${x.pts[p][1]}`:p===-1?`<b>Exam trap</b>: ${x.trap}`:`<b>Case study</b>: ${x.cs}`;
+ return `<div class="box chkp"><h3>Check this</h3><p style="margin:0 0 10px">${h}</p><button data-open="${t}">Open the ${x.name} notes</button></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){cur=b.dataset.open;learn();location.hash='learn'}});
 
 /* topic selects */
 const opt='<option value="all">All topics</option>'+T.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
@@ -428,17 +587,17 @@ const boxes=()=>{const p=pool($('cf').value);const n=[0,0,0,0];p.forEach(c=>n[st
 $('cf').onchange=deal;deal();
 
 /* quiz */
-let qs=[],qi=0,qok=0;
-const qround=()=>{const f=$('qf').value;qs=sh(Q.filter(q=>f==='all'||q.t===f)).slice(0,8);qi=0;qok=0;qshow()};
+let qs=[],qi=0,qok=0,qmiss=[];
+const qround=()=>{const f=$('qf').value;qs=sh(Q.filter(q=>f==='all'||q.t===f)).slice(0,8);qi=0;qok=0;qmiss=[];qshow()};
 const qshow=()=>{const b=$('qbox');
- if(qi>=qs.length){b.innerHTML=`<p class="big">${qok} / ${qs.length}</p><p>${qok===qs.length?'Full marks. Try another topic.':'Check the topics you missed in Learn, then try a new round.'}</p><button class="pri" id="qa">New round</button>`;$('qa').onclick=qround;return}
+ if(qi>=qs.length){const m=qmiss.slice();b.innerHTML=`<p class="big">${qok} / ${qs.length}</p><p>${qok===qs.length?'Full marks. Try another topic.':'Read the Check this notes, then try the ones you missed again.'}</p><div class="bar">${m.length?`<button class="sec" id="qr">Retry the ${m.length} you missed</button>`:''}<button class="pri" id="qa">New round</button></div>`;$('qa').onclick=qround;if(m.length)$('qr').onclick=()=>{qs=sh(m);qi=0;qok=0;qmiss=[];qshow()};return}
  const q=qs[qi];const ord=sh(q.o.map((o,i)=>i));
  b.className='card '+tc(q.t);
- b.innerHTML=`<span class="tag">${TID[q.t].name}</span><div class="prog"><s style="width:${qi/qs.length*100}%"></s></div><p class="small muted">Question ${qi+1} of ${qs.length}</p><h3 style="font-size:21px">${q.q}</h3><div class="opts">${ord.map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div id="qfb"></div>`;
+ b.innerHTML=`<span class="tag">${TID[q.t].name}</span><div class="prog"><s style="width:${qi/qs.length*100}%"></s></div><p class="small muted">Question ${qi+1} of ${qs.length} · ${Q.length} questions in the bank</p><h3 style="font-size:21px">${q.q}</h3><div class="opts">${ord.map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div id="qfb"></div>`;
  b.querySelector('.opts').onclick=e=>{const x=e.target.closest('button');if(!x||b.dataset.done==='1')return;b.dataset.done='1';
-  const ok=+x.dataset.i===q.a;if(ok)qok++;st.qz[q.k]=ok?1:0;save();
+  const ok=+x.dataset.i===q.a;if(ok)qok++;else qmiss.push(q);st.qz[q.k]=ok?1:0;save();
   b.querySelectorAll('.opts button').forEach(y=>{if(+y.dataset.i===q.a)y.classList.add('right');else if(y===x)y.classList.add('wrong');y.setAttribute('aria-disabled','true')});
-  $('qfb').innerHTML=`<p class="fb"><b>${ok?'Correct.':'Not quite.'}</b> ${q.why}</p><button class="pri" id="qn">${qi+1<qs.length?'Next question':'See score'}</button>`;
+  $('qfb').innerHTML=`<p class="fb"><b>${ok?'Correct.':'Not quite.'}</b> ${q.why}</p>${ok?'':chk(q.t,q.p)}<button style="margin-top:12px"  class="pri" id="qn">${qi+1<qs.length?'Next question':'See score'}</button>`;
   $('qn').onclick=()=>{qi++;b.dataset.done='';qshow()};$('qn').focus()}};
 $('qnew').onclick=qround;$('qf').onchange=qround;qround();
 
@@ -465,7 +624,7 @@ const sshow=()=>{const b=$('sbox');
  const s=ss[si];b.className='card '+tc(s.t);
  b.innerHTML=`<div class="prog"><s style="width:${si/ss.length*100}%"></s></div><span class="tag">${TID[s.t].name}</span><div class="sq"><small>Question: ${s.q}</small>${s.a}</div><div class="bar"><button class="sec" data-v="1">Credited</button><button class="pri" data-v="0">Not credited</button></div><div id="sfb"></div>`;
  b.querySelector('.bar').onclick=e=>{const x=e.target.closest('button');if(!x||$('sfb').innerHTML)return;const ok=+x.dataset.v===s.ok;if(ok)sok++;
-  $('sfb').innerHTML=`<p class="fb"><b>${ok?'Right.':'Not quite.'}</b> ${s.ok?'Credited':'Not credited'}: ${s.why}</p><button class="pri" id="sn">Next</button>`;$('sn').onclick=()=>{si++;sshow()};$('sn').focus()}};
+  $('sfb').innerHTML=`<p class="fb"><b>${ok?'Right.':'Not quite.'}</b> ${s.ok?'Credited':'Not credited'}: ${s.why}</p>${ok?'':chk(s.t,s.p)}<button class="pri" id="sn" style="margin-top:12px">Next</button>`;$('sn').onclick=()=>{si++;sshow()};$('sn').focus()}};
 sshow();
 
 /* brain dump */
@@ -481,27 +640,54 @@ $('dcheck').onclick=dcheck;$('df').onchange=()=>{clearInterval(dint);$('dt').tex
 
 /* exam */
 let ei=0;
-const eshow=()=>{const e=E[ei];
- $('el').innerHTML=E.map((x,i)=>`<button aria-pressed="${i===ei}" data-i="${i}">${['Synergy','Regulators','Funding','Bad publicity','Promotion tech','Planning tools','Global village','Censorship'][i]} [${x.m}]</button>`).join('');
+$('esel').innerHTML=E.map((x,i)=>`<option value="${i}">${i+1}. ${TID[x.t].name} [${x.m}]: ${x.q.length>60?x.q.slice(0,58)+'…':x.q}</option>`).join('');
+const eshow=()=>{const e=E[ei];$('esel').value=ei;
  $('ebox').className='card '+tc(e.t);
- $('ebox').innerHTML=`<span class="tag">${TID[e.t].name} · ${e.m} marks · about ${Math.round(e.m*1.5)} minutes</span><p class="eq">${e.q}</p>
+ $('ebox').innerHTML=`<span class="tag">${TID[e.t].name} · ${e.m} marks · about ${Math.round(e.m*1.5)} minutes · question ${ei+1} of ${E.length}</span><p class="eq">${e.q}</p>
  <label for="eans" class="small muted">Your answer</label><textarea id="eans"></textarea>
  <details style="margin-top:14px"><summary><b>Mark it</b></summary><ul class="chk">${e.p.map((p,i)=>`<li><label><input type="checkbox" id="ep${i}"> <span>${p}</span></label></li>`).join('')}</ul><p id="esc" class="fb"></p>
- <div class="model"><h3>Model answer</h3><p style="margin:0">${e.a}</p></div></details>`;
- const a=$('eans');try{a.value=(st.ans||{})[e.k]||''}catch(x){}
+ <div class="model"><h3>Model answer</h3><p style="margin:0">${e.a}</p></div><div id="ex"></div></details>`;
+ const a=$('eans');a.value=(st.ans||{})[e.k]||'';
  a.oninput=()=>{st.ans=st.ans||{};st.ans[e.k]=a.value;save()};
  const sc=()=>{const n=$('ebox').querySelectorAll('.chk input:checked').length;
-  $('esc').textContent=e.m===8?`${n} of ${e.p.length} points. ${n>=6?'Likely Level 3 (6 to 8 marks).':n>=3?'Likely Level 2 (3 to 5 marks).':'Likely Level 1 (1 to 2 marks).'} Without a real, specific campaign, the most you can get is 2.`:`Estimated mark: ${Math.min(n,e.m)} out of ${e.m}.`};
+  $('esc').textContent=e.m===8?`${n} of ${e.p.length} points. ${n>=6?'Likely Level 3 (6 to 8 marks).':n>=3?'Likely Level 2 (3 to 5 marks).':'Likely Level 1 (1 to 2 marks).'} ${e.cap||''}`:`Estimated mark: ${Math.min(n,e.m)} out of ${e.m}.`;
+  $('ex').innerHTML=n<e.p.length?chk(e.t,-1):''};
  $('ebox').querySelector('.chk').onchange=sc;sc()};
-$('el').onclick=e=>{const b=e.target.closest('button');if(b){ei=+b.dataset.i;eshow()}};
+$('esel').onchange=()=>{ei=+$('esel').value;eshow()};
+$('eprev').onclick=()=>{ei=(ei+E.length-1)%E.length;eshow()};$('enext').onclick=()=>{ei=(ei+1)%E.length;eshow()};
+$('erand').onclick=()=>{let n;do{n=Math.floor(Math.random()*E.length)}while(n===ei&&E.length>1);ei=n;eshow()};
 eshow();
+
+/* vocabulary */
+const norm=x=>x.toLowerCase().replace(/[’']/g,'').replace(/[-_]/g,' ').replace(/[^a-z0-9 ]/g,'').replace(/^the /,'').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+const vmatch=(v,x)=>{const g=norm(x);if(!g)return false;return [v.term,...v.alt].map(norm).some(w=>w===g||(w.length>5&&lev(w,g)<=(w.length>10?2:1)))};
+let vs=[],vi=0,vok=0,vmiss=[];
+const vstart=list=>{const f=$('vf').value;vs=list||sh(VO.filter(v=>f==='all'||v.sp[0]===f)).slice(0,10);vi=0;vok=0;vmiss=[];vshow()};
+const vshow=()=>{const b=$('vbox');
+ if(vi>=vs.length){const m=vmiss.slice();st.vbest=Math.max(st.vbest||0,Math.round(vok/vs.length*100));save();
+  b.innerHTML=`<p class="big">${vok} / ${vs.length}</p>${m.length?`<p>Words to learn: <b>${m.map(v=>v.term).join(', ')}</b></p>`:'<p>Every word correct.</p>'}<div class="bar">${m.length?`<button class="sec" id="vr">Retest the ${m.length} you missed</button>`:''}<button class="pri" id="vn2">New test</button></div>`;
+  $('vn2').onclick=()=>vstart();if(m.length)$('vr').onclick=()=>vstart(sh(m));return}
+ const v=vs[vi];b.className='card lo'+v.sp[0];
+ b.innerHTML=`<div class="prog"><s style="width:${vi/vs.length*100}%"></s></div><span class="tag">Spec ${SPN[v.sp]}</span><div class="vq"><small>Word ${vi+1} of ${vs.length}. What is the term?</small>${v.def}</div>
+ <form id="vform" class="bar"><label for="vin" class="small muted" style="flex-basis:100%">Type the term</label><input id="vin" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pri">Check</button><button type="button" id="vskip">I don't know</button></form><div id="vfb"></div>`;
+ const done=(ok,typed)=>{$('vform').querySelectorAll('input,button').forEach(x=>x.disabled=true);if(ok)vok++;else vmiss.push(v);
+  $('vfb').innerHTML=`<p class="fb"><b>${ok?'Correct.':'Not quite.'}</b> The term is <b>${v.term}</b>.</p>${ok?'':`<div class="box chkp"><h3>Check this</h3><p style="margin:0">From specification point ${SPN[v.sp]}. Say the term and its meaning out loud three times, then write a sentence using it about a real media product.</p></div>${typed?'<button id="vown" style="margin-top:10px">My answer means the same, count it</button>':''}`}<button class="pri" id="vnext" style="margin-top:10px">Next</button>`;
+  if(!ok&&typed)$('vown').onclick=()=>{vok++;vmiss.pop();$('vown').remove()};
+  $('vnext').onclick=()=>{vi++;vshow()};$('vnext').focus()};
+ $('vform').onsubmit=e=>{e.preventDefault();const x=$('vin').value;if(!x.trim())return;done(vmatch(v,x),true)};
+ $('vskip').onclick=()=>done(false,false);$('vin').focus({preventScroll:true})};
+$('vgo').onclick=()=>vstart();$('vf').onchange=()=>vstart();
+$('vlist').onclick=()=>{const w=$('vwords');w.hidden=!w.hidden;$('vlist').textContent=w.hidden?'Show the word list':'Hide the word list';
+ if(!w.hidden)w.innerHTML=`<h3>Specification vocabulary (${VO.length} terms)</h3><div class="wl">${Object.keys(SPN).map(k=>`<div><h3>${SPN[k]}</h3>${VO.filter(v=>v.sp===k).map(v=>`<p><b>${v.term}</b>: ${v.def}</p>`).join('')}</div>`).join('')}</div>`};
+vstart();
 
 /* progress */
 const conf=t=>{const cs=C.filter(c=>c.t===t.id);const qq=Q.filter(q=>q.t===t.id&&q.k in st.qz);
  const a=cs.reduce((s,c)=>s+(st.box[c.k]||0),0)/(cs.length*3);
  const b=qq.length?qq.reduce((s,q)=>s+st.qz[q.k],0)/qq.length:null;
  return Math.round(100*(b===null?a:(a+b)/2))};
-const prog=()=>{const r=T.map(t=>({t,c:conf(t)}));
+const prog=()=>{$('vb').textContent=st.vbest?`Best vocabulary test score: ${st.vbest}%.`:'';const r=T.map(t=>({t,c:conf(t)}));
  const nx=r.slice().sort((a,b)=>b.t.n*(100-b.c)-a.t.n*(100-a.c))[0];
  $('next').innerHTML=`<h3 style="color:#fff">Revise next: <b>${nx.t.name}</b></h3><p style="margin:0 0 12px;color:#d9d4e4">It comes up in ${nx.t.n} of 10 papers and your confidence is ${nx.c}%.</p><button class="pri" id="go">Start with the notes</button>`;
  $('go').onclick=()=>{cur=nx.t.id;learn();location.hash='learn'};
@@ -509,7 +695,7 @@ const prog=()=>{const r=T.map(t=>({t,c:conf(t)}));
 $('reset').onclick=()=>{if($('reset').dataset.sure){st={box:{},qz:{},best:null};save();$('rmsg').textContent='Progress cleared.';$('reset').textContent='Reset my progress';delete $('reset').dataset.sure;prog();boxes()}else{$('reset').dataset.sure='1';$('reset').textContent='Press again to confirm';$('rmsg').textContent='This clears flashcards, quiz results and saved answers.'}};
 
 /* routing */
-const V=['learn','cards','quiz','match','sort','dump','exam','progress'];
+const V=['learn','cards','quiz','match','sort','vocab','dump','exam','progress'];
 const route=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='learn';
  V.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',false)||a.getAttribute('href')==='#'+h&&a.setAttribute('aria-current','page'));
